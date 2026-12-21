@@ -15,10 +15,11 @@ Open `index.html` in any browser. Type a workout code (e.g. `RRe9`, `CFo3`, `SCI
 - Optional personal zone ranges (heart rate, pace or power) per sport, shown next to every step — copy them from the 80/20 Zones app or Zone Calculator
 - **Recently viewed** — the last workout you opened is shown at the top when you reopen the app, so you don't have to retype it (stored locally in your browser)
 - Case-insensitive matching
+- **Week planner** (Plan a week): add a screenshot of a week from your 80/20 plan and the codes are read in your browser. The review shows your screenshot above what was read, in the same Mon–Sun grid, with the plan's totals checked against the workouts so you can confirm nothing was missed. Then drag the workouts (or pick a day from each card's menu) to sort them into Monday–Sunday; tap one to see its details. Codes can also be typed. The screenshot isn't stored; the week is saved locally in your browser
 - Effort profile for every workout — block width is time or distance, height is the zone — so you can read a session's shape at a glance
 - Each step shows when it starts (clock time, or distance for swims and mile-based runs)
 - Dark theme in Barlow Condensed + IBM Plex Sans; color is reserved for training zones
-- Zero dependencies — single HTML file, no build step
+- Zero dependencies — single HTML file, no build step (the week planner loads [Tesseract.js](https://github.com/naptha/tesseract.js) from a CDN the first time you read a screenshot)
 
 ## Workout Categories
 

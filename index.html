@@ -983,6 +983,727 @@
       opacity: 1
     }
 
+    /* Week planner */
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px
+    }
+
+    .plan-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid var(--line-2);
+      border-radius: 9px;
+      background: transparent;
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color .15s
+    }
+
+    .plan-btn:hover {
+      border-color: var(--accent)
+    }
+
+    .planner {
+      display: none;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 8px 16px 48px
+    }
+
+    body.planning .header,
+    body.planning .container {
+      display: none
+    }
+
+    body.planning .planner {
+      display: block
+    }
+
+    .plan-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px
+    }
+
+    .plan-title {
+      flex: 1;
+      min-width: 160px;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 2.6rem;
+      line-height: 1.05;
+      color: var(--text);
+      background: transparent;
+      border: none;
+      border-bottom: 1px dashed transparent;
+      outline: none;
+      padding: 0
+    }
+
+    .plan-title:hover,
+    .plan-title:focus {
+      border-bottom-color: var(--line-2)
+    }
+
+    .plan-title::placeholder {
+      color: var(--faint)
+    }
+
+    .plan-totals {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px
+    }
+
+    .ptotal {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 9px 12px;
+      min-width: 96px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px
+    }
+
+    .ptotal .num {
+      font-size: 1.35rem;
+      line-height: 1
+    }
+
+    .ptotal-check {
+      font-size: .72rem;
+      color: var(--dim)
+    }
+
+    .ptotal-check.ok {
+      color: var(--z1)
+    }
+
+    .ptotal-check.off {
+      color: var(--z4)
+    }
+
+    /* Import */
+    .import {
+      background: var(--surface);
+      border: 1px solid var(--line-2);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 18px
+    }
+
+    .import-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px
+    }
+
+    .dropzone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      padding: 26px 16px;
+      border: 1.5px dashed var(--line-2);
+      border-radius: 12px;
+      background: var(--surface-2);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color .15s, background .15s
+    }
+
+    .dropzone:hover,
+    .dropzone.over {
+      border-color: var(--accent);
+      background: #201E1A
+    }
+
+    .dropzone-title {
+      font-weight: 600;
+      font-size: .98rem
+    }
+
+    .dropzone-sub {
+      font-size: .82rem;
+      color: var(--dim)
+    }
+
+    .import-or {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0 10px;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--faint)
+    }
+
+    .import-or::before,
+    .import-or::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--line)
+    }
+
+    .type-row {
+      display: flex;
+      gap: 8px
+    }
+
+    .type-row input {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      padding: 0 12px;
+      background: var(--bg);
+      border: 1px solid var(--line-2);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: .95rem;
+      outline: none
+    }
+
+    .type-row input:focus {
+      border-color: var(--accent)
+    }
+
+    .import-msg {
+      font-size: .82rem;
+      color: var(--text-2);
+      margin-top: 8px
+    }
+
+    .import-msg.warn {
+      color: var(--z4)
+    }
+
+    .ocr-status {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 6px 0
+    }
+
+    .ocr-bar {
+      height: 4px;
+      border-radius: 2px;
+      background: var(--line);
+      overflow: hidden
+    }
+
+    .ocr-bar span {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      transition: width .2s
+    }
+
+    .shot {
+      display: block;
+      max-width: 100%;
+      max-height: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      margin-bottom: 12px
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .88rem;
+      color: var(--text-2);
+      margin: 4px 0 14px;
+      cursor: pointer
+    }
+
+    .check-row input {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px
+    }
+
+    .shot-wrap {
+      overflow: auto;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: zoom-in
+    }
+
+    .shot-wrap .shot {
+      display: block;
+      width: 100%;
+      max-height: none;
+      border: none;
+      border-radius: 0;
+      margin: 0
+    }
+
+    .shot-wrap.zoom {
+      cursor: zoom-out
+    }
+
+    .shot-wrap.zoom .shot {
+      width: auto;
+      max-width: none
+    }
+
+    .read-arrow {
+      margin: 10px 0 6px;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--faint)
+    }
+
+    .read-arrow::before {
+      content: '\2193  '
+    }
+
+    .read-label {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 6px
+    }
+
+    .rg-wrap {
+      overflow-x: auto;
+      margin: 0 -2px
+    }
+
+    .read-grid {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed
+    }
+
+    .rg-h {
+      display: none
+    }
+
+    .rg-v thead th:first-child {
+      width: 22%
+    }
+
+    .rg-total-row th,
+    .rg-total-row td {
+      border-top-width: 2px
+    }
+
+    @media(min-width:640px) {
+      .rg-v {
+        display: none
+      }
+
+      .rg-h {
+        display: table
+      }
+    }
+
+    .read-grid th,
+    .read-grid td {
+      border: 1px solid var(--line-2);
+      padding: 4px 2px;
+      text-align: center;
+      vertical-align: middle
+    }
+
+    .read-grid thead th {
+      font-size: .66rem;
+      font-weight: 600;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      color: var(--dim)
+    }
+
+    .rg-h thead th:first-child,
+    .rg-h thead th:last-child {
+      width: 12%
+    }
+
+    .read-grid tbody th {
+      font-size: .74rem;
+      font-weight: 600;
+      color: var(--text-2);
+      text-align: left;
+      padding-left: 6px
+    }
+
+    .rg-code {
+      display: block;
+      width: 100%;
+      padding: 2px 0;
+      border: none;
+      border-radius: 4px;
+      background: none;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--accent);
+      cursor: pointer
+    }
+
+    .rg-code:hover {
+      background: var(--line)
+    }
+
+    .rg-code.off {
+      color: var(--faint);
+      text-decoration: line-through
+    }
+
+    .rg-code.off .code-n {
+      color: var(--faint)
+    }
+
+    .rg-total {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: .92rem;
+      color: var(--text-2);
+      white-space: nowrap
+    }
+
+    .rg-total.ok {
+      color: var(--z1)
+    }
+
+    .rg-total.off {
+      color: var(--z4)
+    }
+
+    .rg-loose {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 10px;
+      margin-top: 8px
+    }
+
+    .rg-loose .rg-code {
+      width: auto;
+      padding: 2px 6px;
+      font-size: 1.1rem
+    }
+
+    /* Board */
+    .board {
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .lane {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px;
+      transition: border-color .15s, background .15s
+    }
+
+    .lane.pool {
+      border-style: dashed;
+      border-color: var(--line-2)
+    }
+
+    .lane.over {
+      border-color: var(--accent);
+      background: #201E1A
+    }
+
+    .lane-head {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 2px 4px 8px
+    }
+
+    .lane-day {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: .6px;
+      text-transform: uppercase
+    }
+
+    .lane-sum {
+      flex: 1;
+      min-width: 0;
+      font-size: .78rem;
+      color: var(--dim);
+      text-align: right;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap
+    }
+
+    .lane-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 40px
+    }
+
+    .lane-empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      font-size: .8rem;
+      color: var(--faint);
+      border-radius: 8px
+    }
+
+    .hard-tag {
+      display: inline-block;
+      font-family: var(--body);
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      color: var(--z4);
+      border: 1px solid rgba(238, 138, 60, .45);
+      border-radius: 5px;
+      padding: 1px 5px;
+      white-space: nowrap
+    }
+
+    .pcard {
+      display: grid;
+      grid-template-columns: 22px minmax(0, 1fr) auto;
+      align-items: stretch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: border-color .15s, opacity .15s
+    }
+
+    .pcard:hover {
+      border-color: var(--line-2)
+    }
+
+    .pcard.dragging {
+      opacity: .3
+    }
+
+    .grip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--faint);
+      cursor: grab;
+      touch-action: none;
+      border-radius: 10px 0 0 10px
+    }
+
+    .grip:hover {
+      color: var(--text-2)
+    }
+
+    .pcard-main {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+      padding: 9px 6px 9px 2px;
+      background: none;
+      border: none;
+      text-align: left;
+      cursor: pointer
+    }
+
+    .pcard-top {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0
+    }
+
+    .pcard .code {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.3rem;
+      line-height: 1;
+      color: var(--accent)
+    }
+
+    .pcard .duration {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1;
+      white-space: nowrap
+    }
+
+    .pcard-cat {
+      font-size: .78rem;
+      color: var(--text-2);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap
+    }
+
+    .pcard .profile.mini {
+      height: 20px
+    }
+
+    .sport-ico {
+      font-family: var(--body);
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      color: var(--dim)
+    }
+
+    .day-pick {
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 0 8px 0 4px
+    }
+
+    .day-pick select {
+      appearance: none;
+      -webkit-appearance: none;
+      height: 30px;
+      padding: 0 22px 0 9px;
+      border: 1px solid var(--line-2);
+      border-radius: 8px;
+      background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%239A958C' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 7px center;
+      color: var(--text);
+      font-family: inherit;
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer
+    }
+
+    .day-pick select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px
+    }
+
+    .drop-marker {
+      height: 3px;
+      margin: -1.5px 4px;
+      border-radius: 2px;
+      background: var(--accent)
+    }
+
+    .drag-ghost {
+      position: fixed;
+      z-index: 200;
+      pointer-events: none;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+      border-color: var(--accent);
+      transform: rotate(-1.5deg);
+      opacity: .95
+    }
+
+    body.drag-active,
+    body.drag-active * {
+      cursor: grabbing !important
+    }
+
+    .plan-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px
+    }
+
+    .plan-help {
+      font-size: .8rem;
+      color: var(--dim);
+      margin: 0 0 12px
+    }
+
+    /* Wide screens: the week as seven columns */
+    @media(min-width:1100px) {
+      body.planning .planner {
+        max-width: 1320px
+      }
+
+      .board {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        align-items: start;
+        gap: 8px
+      }
+
+      .lane.pool {
+        grid-column: 1 / -1
+      }
+
+      .lane.pool .lane-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr))
+      }
+
+      .lane:not(.pool) .lane-cards {
+        min-height: 120px
+      }
+
+      .lane:not(.pool) .lane-head {
+        flex-direction: column;
+        gap: 2px
+      }
+
+      .lane:not(.pool) .lane-sum {
+        text-align: left
+      }
+
+      .lane:not(.pool) .pcard {
+        grid-template-columns: 18px minmax(0, 1fr);
+        grid-template-rows: auto auto
+      }
+
+      .lane:not(.pool) .grip {
+        grid-row: 1 / 3
+      }
+
+      .lane:not(.pool) .day-pick {
+        padding: 0 6px 8px 2px
+      }
+
+      .lane:not(.pool) .day-pick select {
+        width: 100%
+      }
+
+      .lane:not(.pool) .pcard-top {
+        flex-wrap: wrap;
+        row-gap: 4px
+      }
+    }
+
     @media(max-width:400px) {
       .detail-title h1 {
         font-size: 3.4rem
@@ -998,7 +1719,10 @@
 <body>
   <header class="header">
     <div class="header-inner">
-      <div class="brand"><span class="brand-mark">80/20</span><span class="brand-name">Workouts</span></div>
+      <div class="brand-row">
+        <div class="brand"><span class="brand-mark">80/20</span><span class="brand-name">Workouts</span></div>
+        <button class="plan-btn" onclick="openPlanner()"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Plan a week</button>
+      </div>
       <label class="search">
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A958C" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <input type="search" id="search" aria-label="Search workouts" placeholder="Workout code, e.g. RRe9 or CMI1" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -1018,6 +1742,7 @@
     <div id="categoryBrowser"></div>
   </main>
   <div class="detail" id="detail"></div>
+  <div class="planner" id="planner"></div>
   <div class="share-hint" id="shareHint" role="status">Link copied</div>
   <script>
     const W = [
@@ -1932,14 +2657,21 @@ ${renderZoneSummary(segs, zones)}</div>` : ''}
     }
 
     function showView() {
-      const code = new URLSearchParams(window.location.search).get('w');
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get('w');
       const w = code && byCode[code.toLowerCase()];
+      document.body.classList.toggle('planning', !w && params.has('plan'));
       if (w) {
         addRecent(w[0]);
         editingZones = false;
         renderDetail(w);
         document.body.classList.add('viewing');
         document.title = w[0] + ' · 80/20 Workout Library';
+        window.scrollTo(0, 0);
+      } else if (params.has('plan')) {
+        document.body.classList.remove('viewing');
+        renderPlanner();
+        document.title = 'Week planner · 80/20 Workout Library';
         window.scrollTo(0, 0);
       } else {
         document.body.classList.remove('viewing');
@@ -2043,6 +2775,698 @@ ${sports.map(s => `<div class="sport-group">${activeSport === 'All' ? `<div clas
       if (activeSport !== 'All') params.set('sport', activeSport);
       const newURL = params.toString() ? '?' + params.toString() : window.location.pathname;
       history.replaceState(null, '', newURL);
+    }
+
+    // ---------- Week planner ----------
+    // Bring in a week from a screenshot of a plan table (read in the browser with Tesseract OCR)
+    // or from typed codes, then sort the workouts into Monday to Sunday.
+    const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const POOL = -1;
+    const PLAN_KEY = '8020-week-plan';
+    const plannerEl = document.getElementById('planner');
+    const PREFIXES = {};
+    W.forEach(w => { const p = w[0].replace(/\d+$/, ''); PREFIXES[p.toUpperCase()] = p; });
+    const SPORT_WORDS = { swim: 'Swim', cycle: 'Bike', bike: 'Bike', ride: 'Bike', run: 'Run' };
+    const TESS = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/';
+    const TESS_CORE = 'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1';
+    const TESS_LANG = 'https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int';
+    const ICON_GRIP = '<svg aria-hidden="true" width="10" height="16" viewBox="0 0 10 16" fill="currentColor"><circle cx="2.5" cy="3" r="1.5"/><circle cx="7.5" cy="3" r="1.5"/><circle cx="2.5" cy="8" r="1.5"/><circle cx="7.5" cy="8" r="1.5"/><circle cx="2.5" cy="13" r="1.5"/><circle cx="7.5" cy="13" r="1.5"/></svg>';
+    const ICON_IMAGE = '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9A958C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>';
+
+    let plan = loadPlan();
+    let importOpen = false;  // show the import panel even when the week already has workouts
+    let ocr = null;          // screenshot being read or reviewed
+    let importMsg = null;    // { text, warn } after typing codes
+    let idSeq = 0;
+
+    function loadPlan() {
+      try {
+        const p = JSON.parse(localStorage.getItem(PLAN_KEY));
+        if (p && Array.isArray(p.items)) {
+          p.items = p.items.filter(it => it && byCode[String(it.code).toLowerCase()]);
+          return p;
+        }
+      } catch (e) { }
+      return { label: '', items: [], totals: null };
+    }
+
+    function savePlan() {
+      try { localStorage.setItem(PLAN_KEY, JSON.stringify(plan)); } catch (e) { }
+    }
+
+    function newItem(code, day) {
+      return { id: Date.now().toString(36) + '-' + (idSeq++), code, day, planDay: day };
+    }
+
+    function wOf(code) { return byCode[code.toLowerCase()]; }
+
+    const hardCache = {};
+    function isHard(w) {
+      if (!(w[0] in hardCache)) hardCache[w[0]] = workoutSegs(w).some(s => s.zone === 'race' || s.zone >= 3);
+      return hardCache[w[0]];
+    }
+
+    // Turn a token into a known workout code, allowing for OCR mixing up I/1/l, O/0 and S/5.
+    // The longest known prefix wins, so "SSI2" read as "SS12" still comes back as SSI2.
+    function matchCode(token) {
+      const t = String(token).replace(/[^A-Za-z0-9|!]/g, '');
+      if (!t) return null;
+      if (byCode[t.toLowerCase()]) return byCode[t.toLowerCase()][0];
+      for (let k = Math.min(4, t.length - 1); k >= 1; k--) {
+        const prefix = PREFIXES[t.slice(0, k).replace(/[1l|!]/g, 'I').replace(/0/g, 'O').replace(/5/g, 'S').toUpperCase()];
+        if (!prefix) continue;
+        const digits = t.slice(k).replace(/[Iil|!]/g, '1').replace(/[Oo]/g, '0').replace(/[Ss]/g, '5').replace(/[Zz]/g, '2').replace(/B/g, '8').replace(/g/g, '9');
+        if (!/^\d{1,2}$/.test(digits)) continue;
+        const w = byCode[(prefix + parseInt(digits, 10)).toLowerCase()];
+        if (w) return w[0];
+      }
+      return null;
+    }
+
+    function looksLikeCode(t) {
+      return /^[RCS][A-Za-z|!10]{0,4}[0-9IlOoSZ|]{1,2}$/.test(t) && /\d/.test(t);
+    }
+
+    function codesFromText(text) {
+      const found = [], unknown = [];
+      const toks = text.split(/[\s,;\/]+/).filter(Boolean);
+      for (let i = 0; i < toks.length; i++) {
+        let code = matchCode(toks[i]);
+        if (!code && /^\d{1,2}$/.test(toks[i + 1] || '')) { code = matchCode(toks[i] + toks[i + 1]); if (code) i++; }
+        if (code) found.push(code); else unknown.push(toks[i]);
+      }
+      return { found, unknown };
+    }
+
+    // ---- Reading a screenshot ----
+    let tesseractPromise = null;
+    function loadTesseract() {
+      if (window.Tesseract) return Promise.resolve(window.Tesseract);
+      if (!tesseractPromise) tesseractPromise = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = TESS + 'tesseract.min.js';
+        s.onload = () => resolve(window.Tesseract);
+        s.onerror = () => { tesseractPromise = null; s.remove(); reject(new Error('Could not load the text reader')); };
+        document.head.appendChild(s);
+      });
+      return tesseractPromise;
+    }
+
+    function loadImage(url) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = url;
+      });
+    }
+
+    const OCR_STEPS = {
+      'loading tesseract core': 'Loading the text reader…',
+      'initializing tesseract': 'Loading the text reader…',
+      'loading language traineddata': 'Loading the text reader…',
+      'initializing api': 'Loading the text reader…',
+      'recognizing text': 'Reading workout codes…'
+    };
+
+    function setOcrProgress(m) {
+      if (!ocr || ocr.status !== 'reading') return;
+      const step = OCR_STEPS[m.status];
+      if (step) ocr.step = step;
+      ocr.progress = m.status === 'recognizing text' ? m.progress : 0;
+      const bar = plannerEl.querySelector('.ocr-bar span');
+      const label = plannerEl.querySelector('.ocr-step');
+      if (bar) bar.style.width = Math.round(ocr.progress * 100) + '%';
+      if (label) label.textContent = ocr.step;
+    }
+
+    async function importScreenshot(file) {
+      if (!file || !/^image\//.test(file.type)) return;
+      if (ocr && ocr.imgURL) URL.revokeObjectURL(ocr.imgURL);
+      const imgURL = URL.createObjectURL(file);
+      const run = ocr = { status: 'reading', progress: 0, step: 'Loading the text reader…', imgURL };
+      importOpen = true;
+      importMsg = null;
+      renderPlanner();
+      try {
+        const img = await loadImage(imgURL);
+        // Very small screenshots read better enlarged (enlarging bigger ones makes it worse)
+        const scale = img.naturalWidth < 720 ? 2 : 1;
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth * scale;
+        canvas.height = img.naturalHeight * scale;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const T = await loadTesseract();
+        const worker = await T.createWorker('eng', 1, {
+          workerPath: TESS + 'worker.min.js', corePath: TESS_CORE, langPath: TESS_LANG,
+          logger: setOcrProgress
+        });
+        let data;
+        try {
+          // Sparse text, and a fixed resolution: Tesseract's own estimate garbles whole rows of a screenshot
+          await worker.setParameters({ tessedit_pageseg_mode: '11', user_defined_dpi: '300' });
+          ({ data } = await worker.recognize(canvas));
+        } finally { worker.terminate(); }
+        if (ocr !== run) return;
+        const cells = findCells(ctx.getImageData(0, 0, canvas.width, canvas.height));
+        const week = readWeek(data.words || [], cells);
+        ocr = { status: 'review', imgURL, ...week, useDays: week.hasDays };
+      } catch (e) {
+        if (ocr !== run) return;
+        ocr = {
+          status: 'error', imgURL,
+          message: navigator.onLine === false
+            ? 'Reading a screenshot needs an internet connection the first time. You can type the codes instead.'
+            : "Couldn't read that screenshot. Try a sharper one, or type the codes instead."
+        };
+      }
+      renderPlanner();
+    }
+
+    // Find the table's vertical grid lines: columns of pixels that differ from the background in a long unbroken run.
+    // Returns the cells between them as [x0, x1] ranges.
+    function findCells({ data, width: w, height: h }) {
+      const lum = new Uint8Array(w * h);
+      const hist = new Uint32Array(256);
+      for (let i = 0; i < w * h; i++) {
+        const v = (data[i * 4] * 299 + data[i * 4 + 1] * 587 + data[i * 4 + 2] * 114) / 1000 | 0;
+        lum[i] = v;
+        hist[v]++;
+      }
+      let bg = 0;
+      for (let v = 1; v < 256; v++) if (hist[v] > hist[bg]) bg = v;
+      const runs = new Uint32Array(w);
+      let tallest = 0;
+      for (let x = 0; x < w; x++) {
+        let cur = 0, best = 0;
+        for (let y = 0; y < h; y++) {
+          if (Math.abs(lum[y * w + x] - bg) > 70) { if (++cur > best) best = cur; } else cur = 0;
+        }
+        runs[x] = best;
+        if (best > tallest) tallest = best;
+      }
+      if (tallest < h * 0.3) return [];
+      const lines = [];
+      for (let x = 0; x < w; x++) {
+        if (runs[x] < tallest * 0.7) continue;
+        const last = lines[lines.length - 1];
+        if (last && x - last[1] <= 2) last[1] = x; else lines.push([x, x]);
+      }
+      const cells = [];
+      for (let i = 1; i < lines.length; i++) cells.push([lines[i - 1][1] + 1, lines[i][0] - 1]);
+      const widths = cells.map(c => c[1] - c[0]).sort((a, b) => a - b);
+      const median = widths[widths.length >> 1] || 0;
+      // Drop the slivers between double lines
+      return cells.filter(c => c[1] - c[0] > median * 0.3);
+    }
+
+    function median(a) { const s = [...a].sort((x, y) => x - y); return s[s.length >> 1]; }
+
+    // Work out the codes, their days, the week number and the plan's totals from OCR words and table cells
+    function readWeek(words, cells) {
+      const toks = words.map(wd => {
+        const { x0, x1, y0, y1 } = wd.bbox;
+        return { text: wd.text.trim(), clean: wd.text.replace(/[|!\[\]{}()_.,;:'"`~]/g, ''), x0, x1, y0, y1, xc: (x0 + x1) / 2, yc: (y0 + y1) / 2 };
+      }).filter(t => t.text);
+      toks.sort((a, b) => Math.abs(a.yc - b.yc) > (a.y1 - a.y0) / 2 ? a.yc - b.yc : a.x0 - b.x0);
+      const codes = [], unknown = [], labels = [];
+      for (let i = 0; i < toks.length; i++) {
+        const t = toks[i];
+        const sport = SPORT_WORDS[t.clean.toLowerCase()];
+        if (sport) { labels.push({ ...t, sport }); continue; }
+        let code = matchCode(t.clean);
+        const n = toks[i + 1];
+        const hgt = t.y1 - t.y0;
+        // A code split in two ("RAn 3")
+        if (!code && n && Math.abs(n.yc - t.yc) < hgt / 2 && n.x0 - t.x1 < hgt && (code = matchCode(t.clean + n.clean))) {
+          t.x1 = n.x1; t.xc = (t.x0 + t.x1) / 2; i++;
+        }
+        if (code) codes.push({ ...t, code });
+        else if (looksLikeCode(t.clean)) unknown.push(t.clean);
+      }
+
+      const cellOf = x => cells.findIndex(c => x >= c[0] && x <= c[1]);
+      const isTotal = s => /^(\d{1,2}:\d{2}|\d{1,3}(,?\d{3})?|\d+\.\d+)$/.test(s);
+      let dayCells = null;
+      if (cells.length && codes.length) {
+        const labelCells = labels.map(l => cellOf(l.xc)).filter(i => i >= 0);
+        if (labelCells.length) {
+          const lc = median(labelCells);
+          if (lc + 7 < cells.length) dayCells = cells.slice(lc + 1, lc + 8);
+        } else {
+          // No sport labels: the totals column comes right after Sunday
+          const lastCodeCell = Math.max(...codes.map(c => cellOf(c.xc)));
+          const totalCells = toks.filter(t => isTotal(t.text.replace(/[|]/g, ''))).map(t => cellOf(t.xc)).filter(i => i > lastCodeCell);
+          const tc = totalCells.length ? Math.min(...totalCells) : -1;
+          if (tc >= 7) dayCells = cells.slice(tc - 7, tc);
+          else if (cells.length === 7) dayCells = cells;
+        }
+      }
+      codes.forEach(c => {
+        c.day = dayCells ? dayCells.findIndex(r => c.xc >= r[0] && c.xc <= r[1]) : POOL;
+      });
+      const hasDays = codes.some(c => c.day >= 0);
+      // Day by day, top to bottom; without days keep the screenshot's left-to-right order
+      codes.sort((a, b) => hasDays ? (a.day - b.day) || (a.yc - b.yc) : (a.xc - b.xc) || (a.yc - b.yc));
+
+      // Week number sits left of the sport labels
+      let label = '';
+      if (labels.length) {
+        const left = Math.min(...labels.map(l => l.x0));
+        const wk = toks.find(t => t.x1 < left && /^\d{1,2}$/.test(t.clean));
+        if (wk) label = 'Week ' + parseInt(wk.clean, 10);
+      }
+
+      // The plan's own totals, the first number right of Sunday in each sport's row
+      const totals = {};
+      if (codes.length) {
+        const right = dayCells ? dayCells[6][1] : Math.max(...codes.map(c => c.x1));
+        ['Swim', 'Bike', 'Run'].forEach(s => {
+          const lab = labels.find(l => l.sport === s);
+          const ys = codes.filter(c => wOf(c.code)[4] === s).map(c => c.yc);
+          const y = lab ? lab.yc : ys.length ? median(ys) : null;
+          if (y === null) return;
+          const hgt = median(codes.map(c => c.y1 - c.y0));
+          const fits = v => s === 'Swim' ? /^\d{1,2},?\d{3}$|^\d{3}$/.test(v) : /^\d{1,2}:\d{2}$/.test(v) || (s === 'Run' && /^\d+(\.\d+)?$/.test(v) && parseFloat(v) > 0);
+          const cand = toks.filter(t => t.x0 > right && Math.abs(t.yc - y) < hgt * 0.7 && fits(t.text.replace(/[|]/g, '')))
+            .sort((a, b) => a.x0 - b.x0)[0];
+          if (cand) totals[s] = cand.text.replace(/[|]/g, '');
+        });
+      }
+      return { found: codes.map(c => ({ code: c.code, day: c.day })), unknown: [...new Set(unknown)], label, totals, hasDays };
+    }
+
+    // ---- Totals ----
+    function sumTotals(items) {
+      const t = { Swim: 0, Bike: 0, Run: 0, RunMi: 0 };
+      items.forEach(it => {
+        const w = wOf(it.code), d = parseFloat(w[1]);
+        if (w[4] === 'Run' && w[1].includes('mi')) t.RunMi += d; else t[w[4]] += d;
+      });
+      return t;
+    }
+
+    function amountSummary(items) {
+      const t = sumTotals(items), parts = [];
+      if (t.Bike + t.Run) parts.push(fmtMinutes(t.Bike + t.Run));
+      if (t.RunMi) parts.push(+t.RunMi.toFixed(1) + ' mi');
+      if (t.Swim) parts.push(t.Swim.toLocaleString() + ' yds');
+      return parts.join(' · ');
+    }
+
+    function parseClock(s) {
+      const m = /^(\d{1,2}):(\d{2})$/.exec(s);
+      return m ? +m[1] * 60 + +m[2] : null;
+    }
+
+    // Compare a sport's total with the number the plan printed, to catch a workout the screenshot reader missed
+    // true when the workouts add up to the plan's printed total, false when they don't, null when it can't tell
+    function compareTotal(sport, want, t) {
+      let have = null, wantN = null;
+      if (sport === 'Swim') { wantN = parseInt(want.replace(/,/g, ''), 10); have = t.Swim; }
+      else if (parseClock(want) !== null) { wantN = parseClock(want); have = t[sport]; }
+      else if (sport === 'Run' && t.RunMi) { wantN = parseFloat(want); have = t.RunMi; }
+      if (have === null || isNaN(wantN)) return null;
+      return Math.abs(have - wantN) < 0.01;
+    }
+
+    function totalCheck(sport, t) {
+      const want = plan.totals && plan.totals[sport];
+      if (!want) return '';
+      const ok = compareTotal(sport, want, t);
+      return ok === true
+        ? `<span class="ptotal-check ok">&#10003; Matches plan</span>`
+        : `<span class="ptotal-check${ok === false ? ' off' : ''}">Plan says ${esc(want)}</span>`;
+    }
+
+    function totalsHTML() {
+      const t = sumTotals(plan.items);
+      const box = (name, value, sport) => `<div class="ptotal"><span class="label">${name}</span><span class="num">${value}</span>${totalCheck(sport, t)}</div>`;
+      const has = s => plan.items.some(it => wOf(it.code)[4] === s) || (plan.totals && plan.totals[s]);
+      const out = [];
+      if (has('Swim')) out.push(box('Swim', t.Swim.toLocaleString() + '<small style="font-size:.8rem;color:var(--text-2);margin-left:3px">yds</small>', 'Swim'));
+      if (has('Bike')) out.push(box('Bike', fmtMinutes(t.Bike), 'Bike'));
+      if (has('Run')) out.push(box('Run', [t.Run ? fmtMinutes(t.Run) : '', t.RunMi ? +t.RunMi.toFixed(1) + ' mi' : ''].filter(Boolean).join(' + ') || '0 min', 'Run'));
+      return out.length ? `<div class="plan-totals">${out.join('')}</div>` : '';
+    }
+
+    // ---- Rendering ----
+    function planCardHTML(it) {
+      const w = wOf(it.code);
+      const dur = formatDuration(w[1], w[4]);
+      const opts = [POOL, 0, 1, 2, 3, 4, 5, 6].map(d => `<option value="${d}"${d === it.day ? ' selected' : ''}>${d === POOL ? 'To place' : DAYS[d]}</option>`).join('');
+      return `<div class="pcard" data-id="${it.id}">
+<span class="grip" title="Drag to move">${ICON_GRIP}</span>
+<button class="pcard-main" data-act="open" data-code="${w[0]}" aria-label="${w[0]}, ${w[3]}, ${dur}. Show details">
+<span class="pcard-top"><span class="code">${fmtCode(w[0])}</span><span class="duration">${dur}</span>${isHard(w) ? '<span class="hard-tag">Hard</span>' : ''}</span>
+<span class="pcard-cat">${w[3]}</span>
+${renderProfile(workoutSegs(w), 'mini')}
+</button>
+<span class="day-pick"><select data-act="day" aria-label="Day for ${w[0]}">${opts}</select></span>
+</div>`;
+    }
+
+    function laneHTML(day) {
+      const items = plan.items.filter(it => it.day === day);
+      const pool = day === POOL;
+      if (pool && !items.length) return '';
+      const sum = pool ? `${items.length} left` : amountSummary(items);
+      return `<section class="lane${pool ? ' pool' : ''}" data-day="${day}">
+<div class="lane-head"><span class="lane-day">${pool ? 'To place' : DAYS[day]}</span><span class="lane-sum">${sum}</span></div>
+<div class="lane-cards">${items.length ? items.map(planCardHTML).join('') : '<div class="lane-empty">Rest day</div>'}</div>
+</section>`;
+    }
+
+    function importHTML() {
+      const replacing = plan.items.length > 0;
+      const close = replacing ? '<button class="link-btn quiet" data-act="close-import">Close</button>' : '';
+      if (ocr && ocr.status === 'reading') {
+        return `<div class="import"><div class="import-head"><span class="label">Reading your screenshot</span></div>
+<img class="shot" src="${ocr.imgURL}" alt="Your screenshot">
+<div class="ocr-status"><span class="ocr-step">${ocr.step}</span><div class="ocr-bar"><span style="width:${Math.round(ocr.progress * 100)}%"></span></div></div></div>`;
+      }
+      if (ocr && ocr.status === 'review') {
+        const kept = ocr.found.filter(f => !f.off);
+        const codeBtn = (f, i) => `<button class="rg-code${f.off ? ' off' : ''}" data-act="toggle-found" data-i="${i}" aria-pressed="${!f.off}" title="${f.off ? 'Left out: tap to keep' : 'Tap to leave out'}">${fmtCode(f.code)}</button>`;
+        const sports = ['Swim', 'Bike', 'Run'].filter(sp => ocr.found.some(f => wOf(f.code)[4] === sp) || ocr.totals[sp]);
+        const t = sumTotals(kept);
+        const totalCell = sp => {
+          const want = ocr.totals[sp];
+          if (!want) return '<td class="rg-total">&ndash;</td>';
+          const ok = compareTotal(sp, want, t);
+          return `<td class="rg-total${ok === true ? ' ok' : ok === false ? ' off' : ''}">${esc(want)}${ok === true ? ' &#10003;' : ok === false ? ' &#10007;' : ''}</td>`;
+        };
+        const cellCodes = (sp, d) => ocr.found.map((f, i) => f.day === d && wOf(f.code)[4] === sp ? codeBtn(f, i) : '').join('');
+        // Phones get days as rows; wider screens get the screenshot's own shape
+        const gridV = `<table class="read-grid rg-v">
+<thead><tr><th></th>${sports.map(sp => `<th>${sp}</th>`).join('')}</tr></thead>
+<tbody>${DAYS.map((d, di) => `<tr><th>${d}</th>${sports.map(sp => `<td>${cellCodes(sp, di)}</td>`).join('')}</tr>`).join('')}
+<tr class="rg-total-row"><th>Total</th>${sports.map(totalCell).join('')}</tr></tbody></table>`;
+        const grid = ocr.hasDays ? `<div class="rg-wrap">${gridV}<table class="read-grid rg-h">
+<thead><tr><th></th>${DAYS.map(d => `<th>${d}</th>`).join('')}<th>Total</th></tr></thead>
+<tbody>${sports.map(sp => `<tr><th>${sp}</th>${DAYS.map((_, d) => `<td>${cellCodes(sp, d)}</td>`).join('')}${totalCell(sp)}</tr>`).join('')}</tbody>
+</table></div>` : '';
+        const loose = ocr.found.map((f, i) => f.day < 0 ? codeBtn(f, i) : '').join('');
+        const mismatch = ocr.hasDays && sports.some(sp => ocr.totals[sp] && compareTotal(sp, ocr.totals[sp], t) === false);
+        const dayOpts = `<option value="-1">No day</option>${DAYS.map((d, i) => `<option value="${i}">${d}</option>`).join('')}`;
+        return `<div class="import"><div class="import-head"><span class="label">Check what was read</span><button class="link-btn quiet" data-act="cancel-ocr">Cancel</button></div>
+<div class="shot-wrap" data-act="zoom-shot" title="Tap to zoom"><img class="shot" src="${ocr.imgURL}" alt="Your screenshot"></div>
+<div class="read-arrow" aria-hidden="true">Read as</div>
+${ocr.label ? `<div class="read-label">${esc(ocr.label)}</div>` : ''}
+${grid}
+${loose ? `<div class="rg-loose"><span class="meta">${ocr.hasDays ? 'No day' : 'Workouts'}</span>${loose}</div>` : ''}
+${!ocr.found.length ? '<div class="import-msg warn">No workout codes found in this screenshot.</div>' : ''}
+<div class="import-msg">${kept.length} workout${kept.length !== 1 ? 's' : ''}. Compare with your screenshot above and tap a code to leave it out.${ocr.hasDays ? '' : ' Couldn\'t tell which day each falls on, so they\'ll start in "To place".'}</div>
+${mismatch ? '<div class="import-msg warn">A total doesn\'t match the plan, so a workout may have been misread or missed.</div>' : ''}
+${ocr.unknown.length ? `<div class="import-msg warn">Couldn't match ${ocr.unknown.map(esc).join(', ')}. Add the right code below if one is missing.</div>` : ''}
+<div class="type-row" style="margin-top:12px"><input id="foundAdd" placeholder="Missing one? Type its code" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><span class="day-pick" style="padding:0"><select id="foundDay" aria-label="Day for the added workout">${dayOpts}</select></span><button class="btn" data-act="add-found">Add</button></div>
+${ocr.msg ? `<div class="import-msg warn">${esc(ocr.msg)}</div>` : ''}
+<div style="height:14px"></div>
+${ocr.hasDays ? `<label class="check-row"><input type="checkbox" id="useDays"${ocr.useDays ? ' checked' : ''}> Start with the days from the screenshot</label>` : ''}
+<div class="btn-row"><button class="btn primary" data-act="build"${kept.length ? '' : ' disabled'}>Looks right, build my week</button></div>
+<div class="import-msg">${replacing ? 'This replaces the week you have now. ' : ''}The screenshot isn't saved: it's discarded once you build the week or cancel.</div></div>`;
+      }
+      return `<div class="import"><div class="import-head"><span class="label">${replacing ? 'Add workouts' : 'Bring in a week'}</span>${close}</div>
+${ocr && ocr.status === 'error' ? `<div class="import-msg warn" style="margin:0 0 10px">${esc(ocr.message)}</div>` : ''}
+<button class="dropzone" data-act="pick-file">${ICON_IMAGE}<span class="dropzone-title">${replacing ? 'New screenshot' : 'Add a screenshot of the week'}</span>
+<span class="dropzone-sub">Choose a file, drop it here, or paste it${replacing ? ' · replaces this week' : ''}</span></button>
+<input type="file" id="shotInput" accept="image/*" hidden>
+<div class="import-or">or type codes</div>
+<div class="type-row"><input id="typeCodes" placeholder="e.g. RAn3 SMI2 CF9 CF11 RMI2" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button class="btn" data-act="add-typed">Add</button></div>
+${importMsg ? `<div class="import-msg${importMsg.warn ? ' warn' : ''}">${importMsg.text}</div>` : ''}</div>`;
+    }
+
+    function renderPlanner() {
+      const empty = !plan.items.length;
+      const showImport = empty || importOpen || (ocr && ocr.status !== 'error' ? true : false);
+      const canReset = plan.items.some(it => it.planDay >= 0 && it.planDay !== it.day);
+      plannerEl.innerHTML = `<div class="detail-bar">
+<button class="icon-btn" data-act="close" aria-label="Back">${ICON_BACK}</button>
+${empty || showImport ? '' : '<button class="link-btn" data-act="open-import">+ Add workouts</button>'}
+</div>
+<div class="detail-kicker"><span>Week planner</span></div>
+<div class="plan-title-row"><input class="plan-title" id="planTitle" value="${esc(plan.label || '')}" placeholder="This week" aria-label="Week name" autocomplete="off"></div>
+${empty ? '' : totalsHTML()}
+${showImport ? importHTML() : ''}
+${empty ? '' : `<p class="plan-help">Drag a card by its handle, or pick a day from its menu. Tap a workout to see its details.</p>
+<div class="board">${laneHTML(POOL)}${DAYS.map((_, d) => laneHTML(d)).join('')}</div>
+<div class="plan-actions">
+${canReset ? '<button class="btn" data-act="reset-days">Back to the plan\'s days</button>' : ''}
+<button class="btn" data-act="unplace">Unplace all</button>
+<button class="btn" data-act="copy">Copy week</button>
+<button class="btn" data-act="clear">Start a new week</button>
+</div>`}`;
+    }
+
+    // ---- Changes ----
+    function moveItem(id, day, index) {
+      const i = plan.items.findIndex(x => x.id === id);
+      if (i < 0) return;
+      const [it] = plan.items.splice(i, 1);
+      it.day = day;
+      const sameDay = plan.items.filter(x => x.day === day);
+      let at;
+      if (index == null || index >= sameDay.length) at = sameDay.length ? plan.items.indexOf(sameDay[sameDay.length - 1]) + 1 : plan.items.length;
+      else at = plan.items.indexOf(sameDay[index]);
+      plan.items.splice(at, 0, it);
+      savePlan();
+      renderPlanner();
+    }
+
+    function addTyped() {
+      const input = document.getElementById('typeCodes');
+      const { found, unknown } = codesFromText(input.value);
+      found.forEach(c => plan.items.push(newItem(c, POOL)));
+      if (found.length) savePlan();
+      const parts = [];
+      if (found.length) parts.push(`Added ${found.join(', ')} to "To place".`);
+      if (unknown.length) parts.push(`Not a workout code: ${unknown.map(esc).join(', ')}.`);
+      importMsg = parts.length ? { text: parts.join(' '), warn: unknown.length > 0 } : null;
+      importOpen = true;
+      renderPlanner();
+      const again = document.getElementById('typeCodes');
+      if (again) { if (unknown.length) again.value = unknown.join(' '); again.focus(); }
+    }
+
+    function addFound() {
+      const input = document.getElementById('foundAdd');
+      const { found, unknown } = codesFromText(input.value);
+      const day = +document.getElementById('foundDay').value;
+      found.forEach(c => ocr.found.push({ code: c, day }));
+      if (day >= 0) ocr.hasDays = ocr.useDays = true;
+      ocr.msg = unknown.length ? `Not a workout code: ${unknown.join(', ')}` : '';
+      renderPlanner();
+      const again = document.getElementById('foundAdd');
+      if (again) { if (unknown.length) again.value = unknown.join(' '); again.focus(); }
+    }
+
+    function buildWeek() {
+      const useDays = ocr.hasDays && document.getElementById('useDays').checked;
+      plan = {
+        label: ocr.label || '',
+        items: ocr.found.filter(f => !f.off).map(f => ({ ...newItem(f.code, useDays ? f.day : POOL), planDay: f.day })),
+        totals: ocr.totals || null
+      };
+      savePlan();
+      URL.revokeObjectURL(ocr.imgURL);
+      ocr = null;
+      importOpen = false;
+      importMsg = null;
+      renderPlanner();
+    }
+
+    function weekAsText() {
+      const line = it => { const w = wOf(it.code); return `${w[0]} (${shortCategory(w[3])}, ${formatDuration(w[1], w[4])})`; };
+      const out = [plan.label || 'Week plan'];
+      DAYS.forEach((d, i) => {
+        const items = plan.items.filter(it => it.day === i);
+        out.push(`${d}: ${items.length ? items.map(line).join(', ') : 'Rest'}`);
+      });
+      const pool = plan.items.filter(it => it.day === POOL);
+      if (pool.length) out.push(`To place: ${pool.map(line).join(', ')}`);
+      return out.join('\n');
+    }
+
+    function showHint(text) {
+      const hint = document.getElementById('shareHint');
+      hint.textContent = text;
+      hint.classList.add('show');
+      setTimeout(() => { hint.classList.remove('show'); setTimeout(() => hint.textContent = 'Link copied', 300); }, 2000);
+    }
+
+    let suppressClickUntil = 0;
+    plannerEl.addEventListener('click', e => {
+      if (Date.now() < suppressClickUntil) { e.preventDefault(); e.stopPropagation(); return; }
+      const el = e.target.closest('[data-act]');
+      if (!el || el.tagName === 'SELECT') return;
+      const act = el.dataset.act;
+      if (act === 'close') closePlanner();
+      else if (act === 'open') openWorkout(el.dataset.code);
+      else if (act === 'open-import') { importOpen = true; importMsg = null; renderPlanner(); }
+      else if (act === 'close-import') { importOpen = false; importMsg = null; if (ocr && ocr.status === 'error') ocr = null; renderPlanner(); }
+      else if (act === 'pick-file') document.getElementById('shotInput').click();
+      else if (act === 'add-typed') addTyped();
+      else if (act === 'add-found') addFound();
+      else if (act === 'toggle-found') { const f = ocr.found[+el.dataset.i]; f.off = !f.off; renderPlanner(); }
+      else if (act === 'zoom-shot') el.classList.toggle('zoom');
+      else if (act === 'cancel-ocr') { URL.revokeObjectURL(ocr.imgURL); ocr = null; renderPlanner(); }
+      else if (act === 'build') buildWeek();
+      else if (act === 'reset-days') { plan.items.forEach(it => { if (it.planDay >= 0) it.day = it.planDay; }); plan.items.sort((a, b) => (a.day - b.day)); savePlan(); renderPlanner(); }
+      else if (act === 'unplace') { plan.items.forEach(it => it.day = POOL); savePlan(); renderPlanner(); }
+      else if (act === 'copy') navigator.clipboard.writeText(weekAsText()).then(() => showHint('Week copied'), () => { });
+      else if (act === 'clear') {
+        if (!confirm('Clear this week and start a new one?')) return;
+        plan = { label: '', items: [], totals: null };
+        savePlan();
+        importMsg = null;
+        renderPlanner();
+      }
+    }, true);
+
+    plannerEl.addEventListener('change', e => {
+      if (e.target.matches('select[data-act="day"]')) moveItem(e.target.closest('.pcard').dataset.id, +e.target.value);
+      else if (e.target.id === 'shotInput') importScreenshot(e.target.files[0]);
+      else if (e.target.id === 'useDays' && ocr) ocr.useDays = e.target.checked;
+    });
+
+    plannerEl.addEventListener('input', e => {
+      if (e.target.id === 'planTitle') { plan.label = e.target.value; savePlan(); }
+    });
+
+    plannerEl.addEventListener('keydown', e => {
+      if (e.key !== 'Enter') return;
+      if (e.target.id === 'typeCodes') { e.preventDefault(); addTyped(); }
+      else if (e.target.id === 'foundAdd') { e.preventDefault(); addFound(); }
+      else if (e.target.id === 'planTitle') e.target.blur();
+    });
+
+    // Screenshots dropped on the import box, or pasted anywhere in the planner
+    plannerEl.addEventListener('dragover', e => {
+      const zone = e.target.closest('.dropzone');
+      if (!zone || ![...e.dataTransfer.types].includes('Files')) return;
+      e.preventDefault();
+      zone.classList.add('over');
+    });
+    plannerEl.addEventListener('dragleave', e => { const zone = e.target.closest('.dropzone'); if (zone) zone.classList.remove('over'); });
+    plannerEl.addEventListener('drop', e => {
+      const zone = e.target.closest('.dropzone');
+      if (!zone) return;
+      e.preventDefault();
+      importScreenshot([...e.dataTransfer.files].find(f => /^image\//.test(f.type)));
+    });
+    document.addEventListener('paste', e => {
+      if (!document.body.classList.contains('planning')) return;
+      const file = [...(e.clipboardData ? e.clipboardData.files : [])].find(f => /^image\//.test(f.type));
+      if (!file) return;
+      e.preventDefault();
+      importScreenshot(file);
+    });
+
+    // ---- Dragging cards between days ----
+    // Touch drags start on the handle so the page still scrolls; a mouse can drag the whole card.
+    let drag = null;
+    plannerEl.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || drag) return;
+      const card = e.target.closest('.pcard');
+      if (!card || e.target.closest('select')) return;
+      const onGrip = !!e.target.closest('.grip');
+      if (!onGrip && e.pointerType !== 'mouse') return;
+      drag = { id: card.dataset.id, card, sx: e.clientX, sy: e.clientY, x: e.clientX, y: e.clientY, pointerId: e.pointerId, started: false, target: null };
+      if (onGrip) e.preventDefault();
+    });
+
+    function startDrag() {
+      const r = drag.card.getBoundingClientRect();
+      drag.ox = drag.sx - r.left;
+      drag.oy = drag.sy - r.top;
+      drag.ghost = drag.card.cloneNode(true);
+      drag.ghost.classList.add('drag-ghost');
+      drag.ghost.style.width = r.width + 'px';
+      document.body.appendChild(drag.ghost);
+      drag.card.classList.add('dragging');
+      drag.marker = document.createElement('div');
+      drag.marker.className = 'drop-marker';
+      document.body.classList.add('drag-active');
+      drag.started = true;
+      drag.raf = requestAnimationFrame(dragTick);
+    }
+
+    function placeDrag() {
+      const { x, y } = drag;
+      drag.ghost.style.left = (x - drag.ox) + 'px';
+      drag.ghost.style.top = (y - drag.oy) + 'px';
+      const el = document.elementFromPoint(x, y);
+      const lane = el && el.closest('.lane');
+      plannerEl.querySelectorAll('.lane.over').forEach(l => l !== lane && l.classList.remove('over'));
+      drag.marker.remove();
+      if (!lane) { drag.target = null; return; }
+      lane.classList.add('over');
+      const list = lane.querySelector('.lane-cards');
+      const cards = [...list.querySelectorAll('.pcard:not(.dragging)')];
+      const grid = getComputedStyle(list).display === 'grid';
+      let idx = cards.findIndex(c => {
+        const r = c.getBoundingClientRect();
+        return grid ? (y < r.top || (y <= r.bottom && x < r.left + r.width / 2)) : y < r.top + r.height / 2;
+      });
+      if (idx < 0) idx = cards.length;
+      if (!grid) list.insertBefore(drag.marker, cards[idx] || null);
+      drag.target = { day: +lane.dataset.day, index: idx };
+    }
+
+    // Keep the page scrolling while a card is held near the top or bottom edge
+    function dragTick() {
+      if (!drag || !drag.started) return;
+      const edge = 70, h = window.innerHeight;
+      let dy = 0;
+      if (drag.y < edge) dy = -Math.ceil((edge - drag.y) / 5);
+      else if (drag.y > h - edge) dy = Math.ceil((drag.y - (h - edge)) / 5);
+      if (dy) { window.scrollBy(0, dy); placeDrag(); }
+      drag.raf = requestAnimationFrame(dragTick);
+    }
+
+    function endDrag(commit) {
+      const d = drag;
+      drag = null;
+      if (!d.started) return;
+      cancelAnimationFrame(d.raf);
+      d.ghost.remove();
+      d.marker.remove();
+      d.card.classList.remove('dragging');
+      document.body.classList.remove('drag-active');
+      plannerEl.querySelectorAll('.lane.over').forEach(l => l.classList.remove('over'));
+      suppressClickUntil = Date.now() + 350;
+      // Re-render after the touch sequence has finished: removing the touched element mid-sequence stops later taps from clicking
+      if (commit && d.target) setTimeout(() => moveItem(d.id, d.target.day, d.target.index));
+    }
+
+    window.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.pointerId) return;
+      drag.x = e.clientX;
+      drag.y = e.clientY;
+      if (!drag.started) {
+        if (Math.hypot(drag.x - drag.sx, drag.y - drag.sy) < 6) return;
+        startDrag();
+      }
+      e.preventDefault();
+      placeDrag();
+    }, { passive: false });
+    window.addEventListener('pointerup', e => { if (drag && e.pointerId === drag.pointerId) endDrag(true); });
+    window.addEventListener('pointercancel', e => { if (drag && e.pointerId === drag.pointerId) endDrag(false); });
+    window.addEventListener('keydown', e => { if (e.key === 'Escape' && drag) endDrag(false); });
+
+    function openPlanner() {
+      history.pushState({ fromList: true }, '', '?plan');
+      showView();
+    }
+
+    function closePlanner() {
+      if (history.state && history.state.fromList) { history.back(); return; }
+      history.replaceState(null, '', window.location.pathname);
+      showView();
     }
 
     // Register service worker for offline/PWA
