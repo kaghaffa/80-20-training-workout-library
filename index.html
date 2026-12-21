@@ -1307,17 +1307,32 @@
       display: none
     }
 
-    .rg-v thead th:first-child {
-      width: 22%
+    .rg-n thead th:first-child {
+      width: 15%
     }
 
-    .rg-total-row th,
-    .rg-total-row td {
-      border-top-width: 2px
+    .rg-n thead th:last-child {
+      width: 9%
+    }
+
+    .rg-n .rg-code {
+      font-size: .82rem
+    }
+
+    .read-grid .rg-wk {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: .9rem;
+      color: var(--text);
+      white-space: nowrap
+    }
+
+    .read-grid tr.wk-first > * {
+      border-top: 2px solid var(--dim)
     }
 
     @media(min-width:640px) {
-      .rg-v {
+      .rg-n {
         display: none
       }
 
@@ -1342,9 +1357,16 @@
       color: var(--dim)
     }
 
-    .rg-h thead th:first-child,
+    .rg-h thead th:first-child {
+      width: 7%
+    }
+
+    .rg-h thead th:nth-child(2) {
+      width: 8%
+    }
+
     .rg-h thead th:last-child {
-      width: 12%
+      width: 10%
     }
 
     .read-grid tbody th {
@@ -1410,6 +1432,404 @@
       width: auto;
       padding: 2px 6px;
       font-size: 1.1rem
+    }
+
+    .shot-block + .shot-block {
+      margin-top: 22px
+    }
+
+    .rg-misses {
+      margin: 8px 0 0 18px;
+      font-size: .8rem;
+      color: var(--z4)
+    }
+
+    /* Plan page */
+    .bar-actions {
+      display: flex;
+      gap: 16px
+    }
+
+    .plan-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 14px 24px;
+      margin-bottom: 10px
+    }
+
+    .race-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    .race-field input {
+      height: 40px;
+      padding: 0 10px;
+      background: var(--bg);
+      border: 1px solid var(--line-2);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: .95rem;
+      color-scheme: dark
+    }
+
+    .race-field input:focus {
+      outline: none;
+      border-color: var(--accent)
+    }
+
+    .shift {
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    .warn-text {
+      color: var(--z4);
+      font-weight: 600
+    }
+
+    .btn.danger {
+      color: var(--z5);
+      border-color: rgba(229, 72, 77, .4)
+    }
+
+    .btn:disabled {
+      opacity: .4;
+      cursor: default
+    }
+
+    .this-week-btn {
+      margin-bottom: 12px
+    }
+
+    .pv-wrap {
+      overflow-x: auto;
+      margin: 0 -4px;
+      padding: 0 4px
+    }
+
+    .pv {
+      width: 100%;
+      min-width: 340px;
+      border-collapse: separate;
+      border-spacing: 0 4px;
+      table-layout: fixed
+    }
+
+    .pv thead th {
+      font-size: .66rem;
+      font-weight: 600;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      color: var(--dim);
+      padding: 0 2px 2px
+    }
+
+    .pv thead th:first-child {
+      width: 17%
+    }
+
+    .pv-row {
+      cursor: pointer
+    }
+
+    .pv-row > * {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 7px 2px;
+      vertical-align: top;
+      text-align: center
+    }
+
+    .pv-row > th {
+      position: relative;
+      text-align: left;
+      padding-left: 8px;
+      border-left: 1px solid var(--line);
+      border-radius: 10px 0 0 10px
+    }
+
+    .pv-row > td:last-child {
+      border-right: 1px solid var(--line);
+      border-radius: 0 10px 10px 0
+    }
+
+    .pv-row:hover > * {
+      background: #22201C
+    }
+
+    .pv-row.past > * {
+      opacity: .55
+    }
+
+    .pv-row.current > * {
+      border-color: var(--accent);
+      background: #221D17
+    }
+
+    .pv-row.current > th {
+      box-shadow: inset 3px 0 0 var(--accent)
+    }
+
+    .pv-row td.today {
+      background: #2C241A
+    }
+
+    .pv-wk {
+      display: block;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.1;
+      white-space: nowrap
+    }
+
+    .pv-wk small {
+      font-family: var(--body);
+      font-weight: 500;
+      font-size: .62rem;
+      color: var(--dim);
+      margin-left: 3px
+    }
+
+    .pv-date,
+    .pv-pool {
+      display: block;
+      font-size: .68rem;
+      color: var(--dim);
+      white-space: nowrap
+    }
+
+    .pv-pool {
+      color: var(--z4)
+    }
+
+    .pv-more {
+      position: absolute;
+      right: 0;
+      bottom: 2px;
+      width: 30px;
+      height: 26px;
+      border: none;
+      background: none;
+      color: var(--dim);
+      cursor: pointer;
+      border-radius: 6px
+    }
+
+    .pv-more:hover {
+      color: var(--text);
+      background: var(--line)
+    }
+
+    .pv-code {
+      display: block;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: .9rem;
+      line-height: 1.25;
+      color: var(--accent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: clip
+    }
+
+    .pv-race {
+      display: inline-block;
+      margin-top: 2px;
+      font-size: .58rem;
+      font-weight: 700;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--accent);
+      border-radius: 4px;
+      padding: 1px 4px
+    }
+
+    .pv-brk {
+      font-size: .8rem;
+      color: var(--dim);
+      font-style: italic;
+      vertical-align: middle !important
+    }
+
+    .pv-actions td {
+      padding: 2px 0 8px
+    }
+
+    .pv-actions .btn {
+      height: 34px;
+      padding: 0 12px;
+      font-size: .82rem
+    }
+
+    .share .qr {
+      width: 220px;
+      max-width: 100%;
+      margin: 4px auto 0;
+      background: #fff;
+      border-radius: 10px;
+      padding: 6px
+    }
+
+    .share .qr svg {
+      display: block;
+      width: 100%;
+      height: auto
+    }
+
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(0, 0, 0, .55)
+    }
+
+    .sheet {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      z-index: 151;
+      width: min(480px, 100%);
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 18px 16px calc(16px + env(safe-area-inset-bottom));
+      background: var(--surface);
+      border: 1px solid var(--line-2);
+      border-bottom: none;
+      border-radius: 16px 16px 0 0
+    }
+
+    .sheet-q {
+      font-weight: 600;
+      margin-bottom: 4px
+    }
+
+    .sheet-opt {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 12px 14px;
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--line-2);
+      border-radius: 12px;
+      cursor: pointer
+    }
+
+    .sheet-opt:hover {
+      border-color: var(--accent)
+    }
+
+    .sheet-opt-label {
+      font-weight: 600;
+      color: var(--accent)
+    }
+
+    .sheet-opt-sub {
+      font-size: .82rem;
+      color: var(--text-2)
+    }
+
+    @media(max-width:520px) {
+      .pv thead th:first-child {
+        width: 15%
+      }
+
+      .pv-row > th {
+        padding-left: 6px
+      }
+
+      .pv-code {
+        font-size: .76rem;
+        letter-spacing: -.2px
+      }
+
+      .pv-more {
+        position: static;
+        display: block;
+        width: 28px;
+        height: 20px;
+        margin: 2px 0 0 -6px
+      }
+
+      .pv-wk {
+        font-size: .9rem
+      }
+    }
+
+    /* Week page */
+    .week-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px
+    }
+
+    .week-title {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 2.6rem;
+      line-height: 1.05
+    }
+
+    .week-nav {
+      display: flex;
+      gap: 4px
+    }
+
+    .week-nav .icon-btn:disabled {
+      opacity: .3;
+      cursor: default
+    }
+
+    .week-sub {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      margin: 4px 0 14px;
+      font-size: .9rem;
+      color: var(--text-2)
+    }
+
+    .today-tag,
+    .race-tag {
+      display: inline-block;
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      border-radius: 5px;
+      padding: 2px 6px;
+      white-space: nowrap
+    }
+
+    .today-tag {
+      color: var(--accent);
+      border: 1px solid rgba(240, 127, 42, .5)
+    }
+
+    .race-tag {
+      color: var(--bg);
+      background: var(--accent)
+    }
+
+    .lane.today {
+      border-color: rgba(240, 127, 42, .6)
+    }
+
+    .lane-date {
+      color: var(--dim);
+      font-weight: 600
     }
 
     /* Board */
@@ -1721,7 +2141,7 @@
     <div class="header-inner">
       <div class="brand-row">
         <div class="brand"><span class="brand-mark">80/20</span><span class="brand-name">Workouts</span></div>
-        <button class="plan-btn" onclick="openPlanner()"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Plan a week</button>
+        <button class="plan-btn" onclick="openPlanner()"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>My plan</button>
       </div>
       <label class="search">
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A958C" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -2670,8 +3090,9 @@ ${renderZoneSummary(segs, zones)}</div>` : ''}
         window.scrollTo(0, 0);
       } else if (params.has('plan')) {
         document.body.classList.remove('viewing');
+        routePlanner(params.get('plan'));
         renderPlanner();
-        document.title = 'Week planner · 80/20 Workout Library';
+        document.title = 'Training plan · 80/20 Workout Library';
         window.scrollTo(0, 0);
       } else {
         document.body.classList.remove('viewing');
@@ -2777,48 +3198,109 @@ ${sports.map(s => `<div class="sport-group">${activeSport === 'All' ? `<div clas
       history.replaceState(null, '', newURL);
     }
 
-    // ---------- Week planner ----------
-    // Bring in a week from a screenshot of a plan table (read in the browser with Tesseract OCR)
-    // or from typed codes, then sort the workouts into Monday to Sunday.
+    // ---------- Training plan ----------
+    // Upload a whole plan once (screenshots of the plan table, read in the browser with Tesseract OCR),
+    // pin it to the calendar by race day, and sort each week's workouts into Monday to Sunday.
     const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     const POOL = -1;
-    const PLAN_KEY = '8020-week-plan';
+    const PLAN_KEY = '8020-plan';
+    const OLD_WEEK_KEY = '8020-week-plan';
+    const DAY_MS = 864e5;
     const plannerEl = document.getElementById('planner');
     const PREFIXES = {};
     W.forEach(w => { const p = w[0].replace(/\d+$/, ''); PREFIXES[p.toUpperCase()] = p; });
     const SPORT_WORDS = { swim: 'Swim', cycle: 'Bike', bike: 'Bike', ride: 'Bike', run: 'Run' };
-    const TESS = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/';
-    const TESS_CORE = 'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1';
-    const TESS_LANG = 'https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int';
+    const SPORTS = ['Swim', 'Bike', 'Run'];
+    const CDN = 'https://cdn.jsdelivr.net/npm/';
+    const TESS = CDN + 'tesseract.js@5.1.1/dist/';
+    const TESS_CORE = CDN + 'tesseract.js-core@5.1.1';
+    const TESS_LANG = CDN + '@tesseract.js-data/eng@1.0.0/4.0.0_best_int';
+    const QR_LIB = CDN + 'qrcode-generator@1.4.4/qrcode.js';
     const ICON_GRIP = '<svg aria-hidden="true" width="10" height="16" viewBox="0 0 10 16" fill="currentColor"><circle cx="2.5" cy="3" r="1.5"/><circle cx="7.5" cy="3" r="1.5"/><circle cx="2.5" cy="8" r="1.5"/><circle cx="7.5" cy="8" r="1.5"/><circle cx="2.5" cy="13" r="1.5"/><circle cx="7.5" cy="13" r="1.5"/></svg>';
     const ICON_IMAGE = '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9A958C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>';
+    const ICON_NEXT = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+    const ICON_MORE = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
 
-    let plan = loadPlan();
-    let importOpen = false;  // show the import panel even when the week already has workouts
-    let ocr = null;          // screenshot being read or reviewed
-    let importMsg = null;    // { text, warn } after typing codes
     let idSeq = 0;
+    function uid() { return Date.now().toString(36) + '-' + (idSeq++).toString(36); }
+    function wOf(code) { return byCode[String(code).toLowerCase()]; }
+    function validDay(d) { return Number.isInteger(d) && d >= -1 && d <= 6 ? d : POOL; }
+
+    function cleanPlan(p) {
+      return {
+        name: String(p.name || ''),
+        race: /^\d{4}-\d{2}-\d{2}$/.test(p.race || '') ? p.race : '',
+        weeks: (p.weeks || []).filter(Boolean).map(w => ({
+          id: w.id || uid(),
+          num: Number.isInteger(w.num) ? w.num : null,
+          brk: !!w.brk,
+          rep: !!w.rep,
+          totals: w.totals && typeof w.totals === 'object' ? w.totals : {},
+          items: (w.items || []).filter(it => it && wOf(it.code)).map(it => ({ id: it.id || uid(), code: wOf(it.code)[0], day: validDay(it.day), planDay: validDay(it.planDay) }))
+        }))
+      };
+    }
 
     function loadPlan() {
       try {
         const p = JSON.parse(localStorage.getItem(PLAN_KEY));
-        if (p && Array.isArray(p.items)) {
-          p.items = p.items.filter(it => it && byCode[String(it.code).toLowerCase()]);
+        if (p && Array.isArray(p.weeks)) return cleanPlan(p);
+      } catch (e) { }
+      // A week saved by the earlier one-week planner becomes a one-week plan
+      try {
+        const old = JSON.parse(localStorage.getItem(OLD_WEEK_KEY));
+        if (old && Array.isArray(old.items) && old.items.length) {
+          const m = /(\d+)/.exec(old.label || '');
+          const p = cleanPlan({ weeks: [{ num: m ? +m[1] : null, items: old.items, totals: old.totals || {} }] });
+          localStorage.setItem(PLAN_KEY, JSON.stringify(p));
+          localStorage.removeItem(OLD_WEEK_KEY);
           return p;
         }
       } catch (e) { }
-      return { label: '', items: [], totals: null };
+      return { name: '', race: '', weeks: [] };
     }
 
     function savePlan() {
       try { localStorage.setItem(PLAN_KEY, JSON.stringify(plan)); } catch (e) { }
     }
 
-    function newItem(code, day) {
-      return { id: Date.now().toString(36) + '-' + (idSeq++), code, day, planDay: day };
-    }
+    let plan = loadPlan();
+    let view = { mode: 'plan', weekId: null };
+    let ocr = null;           // screenshots being read or reviewed
+    let importOpen = false;   // screenshot panel on the plan page
+    let typeOpen = false;     // typed codes panel on a week page
+    let importMsg = null;
+    let openMenu = null;      // week whose actions are showing on the plan page
+    let sharing = null;       // "Send to phone" panel
+    let pendingImport = null; // plan from a link: 'loading' | 'error' | plan
 
-    function wOf(code) { return byCode[code.toLowerCase()]; }
+    // ---- Dates: the last week of the plan is race week ----
+    function parseDate(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; }
+    function isoDate(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+    function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+    function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+    function mondayOf(d) { const x = startOfDay(d); return addDays(x, -((x.getDay() + 6) % 7)); }
+    function daysBetween(a, b) { return Math.round((b - a) / DAY_MS); }
+    function fmtDate(d, opts) { return d.toLocaleDateString(undefined, opts || { month: 'short', day: 'numeric' }); }
+    function weekMonday(i, p = plan) {
+      const r = parseDate(p.race);
+      return r ? addDays(mondayOf(r), (i - (p.weeks.length - 1)) * 7) : null;
+    }
+    // Index of the plan week we're in now: below 0 before the plan starts, length or more after race week
+    function todayIndex(p = plan) {
+      const start = weekMonday(0, p);
+      return start ? Math.floor(daysBetween(start, mondayOf(new Date())) / 7) : null;
+    }
+    function currentWeekKey(p = plan) {
+      const ti = todayIndex(p);
+      if (ti === null) return null;
+      return ti < 0 ? 'before' : ti >= p.weeks.length ? 'after' : p.weeks[ti].id;
+    }
+    function weekLabel(w, i) {
+      if (w.brk) return 'Break week';
+      return (w.num != null ? 'Week ' + w.num : 'Week ' + (i + 1)) + (w.rep ? ' (repeat)' : '');
+    }
+    function weekShort(w, i) { return w.brk ? 'Break' : 'Wk ' + (w.num != null ? w.num : i + 1); }
 
     const hardCache = {};
     function isHard(w) {
@@ -2826,21 +3308,24 @@ ${sports.map(s => `<div class="sport-group">${activeSport === 'All' ? `<div clas
       return hardCache[w[0]];
     }
 
+    // ---- Codes ----
     // Turn a token into a known workout code, allowing for OCR mixing up I/1/l, O/0 and S/5.
     // The longest known prefix wins, so "SSI2" read as "SS12" still comes back as SSI2.
     function matchCode(token) {
       const t = String(token).replace(/[^A-Za-z0-9|!]/g, '');
       if (!t) return null;
-      if (byCode[t.toLowerCase()]) return byCode[t.toLowerCase()][0];
+      if (wOf(t)) return wOf(t)[0];
       for (let k = Math.min(4, t.length - 1); k >= 1; k--) {
         const prefix = PREFIXES[t.slice(0, k).replace(/[1l|!]/g, 'I').replace(/0/g, 'O').replace(/5/g, 'S').toUpperCase()];
         if (!prefix) continue;
         const digits = t.slice(k).replace(/[Iil|!]/g, '1').replace(/[Oo]/g, '0').replace(/[Ss]/g, '5').replace(/[Zz]/g, '2').replace(/B/g, '8').replace(/g/g, '9');
         if (!/^\d{1,2}$/.test(digits)) continue;
-        const w = byCode[(prefix + parseInt(digits, 10)).toLowerCase()];
+        const w = wOf(prefix + parseInt(digits, 10));
         if (w) return w[0];
       }
-      return null;
+      // A stray stroke read between the letters and the number ("RAel16")
+      const m = /^([A-Za-z]{2,4})[lI|!]([0-9]{1,2})$/.exec(t);
+      return m && wOf(m[1] + m[2]) ? matchCode(m[1] + m[2]) : null;
     }
 
     function looksLikeCode(t) {
@@ -2858,18 +3343,18 @@ ${sports.map(s => `<div class="sport-group">${activeSport === 'All' ? `<div clas
       return { found, unknown };
     }
 
-    // ---- Reading a screenshot ----
-    let tesseractPromise = null;
-    function loadTesseract() {
-      if (window.Tesseract) return Promise.resolve(window.Tesseract);
-      if (!tesseractPromise) tesseractPromise = new Promise((resolve, reject) => {
+    // ---- Reading screenshots ----
+    const scripts = {};
+    function loadScript(src, global) {
+      if (window[global]) return Promise.resolve(window[global]);
+      if (!scripts[src]) scripts[src] = new Promise((resolve, reject) => {
         const s = document.createElement('script');
-        s.src = TESS + 'tesseract.min.js';
-        s.onload = () => resolve(window.Tesseract);
-        s.onerror = () => { tesseractPromise = null; s.remove(); reject(new Error('Could not load the text reader')); };
+        s.src = src;
+        s.onload = () => resolve(window[global]);
+        s.onerror = () => { delete scripts[src]; s.remove(); reject(new Error('Could not load ' + src)); };
         document.head.appendChild(s);
       });
-      return tesseractPromise;
+      return scripts[src];
     }
 
     function loadImage(url) {
@@ -2881,70 +3366,124 @@ ${sports.map(s => `<div class="sport-group">${activeSport === 'All' ? `<div clas
       });
     }
 
-    const OCR_STEPS = {
-      'loading tesseract core': 'Loading the text reader…',
-      'initializing tesseract': 'Loading the text reader…',
-      'loading language traineddata': 'Loading the text reader…',
-      'initializing api': 'Loading the text reader…',
-      'recognizing text': 'Reading workout codes…'
-    };
-
     function setOcrProgress(m) {
       if (!ocr || ocr.status !== 'reading') return;
-      const step = OCR_STEPS[m.status];
-      if (step) ocr.step = step;
-      ocr.progress = m.status === 'recognizing text' ? m.progress : 0;
+      if (m.status === 'recognizing text') { ocr.progress = m.progress; ocr.step = 'Reading workout codes…'; }
       const bar = plannerEl.querySelector('.ocr-bar span');
       const label = plannerEl.querySelector('.ocr-step');
       if (bar) bar.style.width = Math.round(ocr.progress * 100) + '%';
       if (label) label.textContent = ocr.step;
     }
 
-    async function importScreenshot(file) {
-      if (!file || !/^image\//.test(file.type)) return;
-      if (ocr && ocr.imgURL) URL.revokeObjectURL(ocr.imgURL);
-      const imgURL = URL.createObjectURL(file);
-      const run = ocr = { status: 'reading', progress: 0, step: 'Loading the text reader…', imgURL };
+    async function importScreenshots(files) {
+      files = [...files].filter(f => f && /^image\//.test(f.type));
+      if (!files.length) return;
+      const run = {};
+      const base = ocr && ocr.status === 'review' ? ocr : { shots: [], unknown: [], errors: 0 };
+      ocr = { ...base, status: 'reading', run, at: 0, total: files.length, step: 'Loading the text reader…', progress: 0, imgURL: null, message: '' };
       importOpen = true;
-      importMsg = null;
       renderPlanner();
+      let worker;
       try {
-        const img = await loadImage(imgURL);
-        // Very small screenshots read better enlarged (enlarging bigger ones makes it worse)
-        const scale = img.naturalWidth < 720 ? 2 : 1;
-        const canvas = document.createElement('canvas');
-        canvas.width = img.naturalWidth * scale;
-        canvas.height = img.naturalHeight * scale;
-        const ctx = canvas.getContext('2d', { willReadFrequently: true });
-        ctx.fillStyle = '#fff';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.imageSmoothingQuality = 'high';
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        const T = await loadTesseract();
-        const worker = await T.createWorker('eng', 1, {
-          workerPath: TESS + 'worker.min.js', corePath: TESS_CORE, langPath: TESS_LANG,
-          logger: setOcrProgress
-        });
-        let data;
-        try {
-          // Sparse text, and a fixed resolution: Tesseract's own estimate garbles whole rows of a screenshot
-          await worker.setParameters({ tessedit_pageseg_mode: '11', user_defined_dpi: '300' });
-          ({ data } = await worker.recognize(canvas));
-        } finally { worker.terminate(); }
-        if (ocr !== run) return;
-        const cells = findCells(ctx.getImageData(0, 0, canvas.width, canvas.height));
-        const week = readWeek(data.words || [], cells);
-        ocr = { status: 'review', imgURL, ...week, useDays: week.hasDays };
+        const T = await loadScript(TESS + 'tesseract.min.js', 'Tesseract');
+        worker = await T.createWorker('eng', 1, { workerPath: TESS + 'worker.min.js', corePath: TESS_CORE, langPath: TESS_LANG, logger: setOcrProgress });
+        // Sparse text, and a fixed resolution: Tesseract's own estimate garbles whole rows of a screenshot
+        await worker.setParameters({ tessedit_pageseg_mode: '11', user_defined_dpi: '300' });
       } catch (e) {
-        if (ocr !== run) return;
-        ocr = {
-          status: 'error', imgURL,
-          message: navigator.onLine === false
-            ? 'Reading a screenshot needs an internet connection the first time. You can type the codes instead.'
-            : "Couldn't read that screenshot. Try a sharper one, or type the codes instead."
-        };
+        if (ocr.run !== run) return;
+        ocr.status = ocr.shots.length ? 'review' : 'error';
+        ocr.message = navigator.onLine === false
+          ? 'Reading screenshots needs an internet connection the first time.'
+          : "Couldn't load the text reader. Check your connection and try again.";
+        renderPlanner();
+        return;
       }
+      for (let i = 0; i < files.length && ocr.run === run; i++) {
+        const imgURL = URL.createObjectURL(files[i]);
+        Object.assign(ocr, { at: i, imgURL, progress: 0, step: 'Reading workout codes…' });
+        renderPlanner();
+        try {
+          const img = await loadImage(imgURL);
+          let read = await readShot(worker, img, 1);
+          // Small text reads better enlarged; keep whichever pass found more
+          if (ocr.run === run && read.textHeight && read.textHeight < 19) {
+            ocr.step = 'Taking a closer look…';
+            setOcrProgress({});
+            const big = await readShot(worker, img, Math.min(2.5, 24 / read.textHeight));
+            if (big.score > read.score) read = big;
+          }
+          if (ocr.run !== run) { URL.revokeObjectURL(imgURL); break; }
+          await readWeekNumbers(worker, read.canvas, read.weeks);
+          ocr.shots.push({ imgURL, weeks: read.weeks, hasDays: read.hasDays });
+          read.unknown.forEach(u => { if (!ocr.unknown.includes(u)) ocr.unknown.push(u); });
+        } catch (e) {
+          URL.revokeObjectURL(imgURL);
+          if (ocr.run === run) ocr.errors++;
+        }
+      }
+      worker.terminate();
+      if (ocr.run !== run) return;
+      ocr.status = ocr.shots.length ? 'review' : 'error';
+      if (!ocr.shots.length) ocr.message = "Couldn't read that screenshot. Try a sharper one.";
       renderPlanner();
+    }
+
+    async function readShot(worker, img, scale) {
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.naturalWidth * scale);
+      canvas.height = Math.round(img.naturalHeight * scale);
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const { data } = await worker.recognize(canvas);
+      const read = readPlan(data.words || [], findCells(ctx.getImageData(0, 0, canvas.width, canvas.height)));
+      read.canvas = canvas;
+      read.score = read.weeks.reduce((n, w) => n + w.found.length, 0) - read.unknown.length;
+      return read;
+    }
+
+    // Lone week numbers are easy to miss on the first pass: read each missing one again as digits only,
+    // then fill any still missing from the weeks around it
+    async function readWeekNumbers(worker, canvas, weeks) {
+      const missing = weeks.filter(w => w.num == null && w.box.width > 4 && w.box.height > 4);
+      if (missing.length && missing.length <= 40) {
+        await worker.setParameters({ tessedit_pageseg_mode: '7', tessedit_char_whitelist: '0123456789' });
+        for (const w of missing) {
+          const b = w.box;
+          const { data } = await worker.recognize(canvas, { rectangle: { left: Math.max(0, Math.round(b.left)), top: Math.max(0, Math.round(b.top)), width: Math.round(b.width), height: Math.round(b.height) } });
+          const m = /^\s*(\d{1,2})\s*$/.exec(data.text || '');
+          if (m) w.num = parseInt(m[1], 10);
+        }
+        await worker.setParameters({ tessedit_pageseg_mode: '11', tessedit_char_whitelist: '' });
+      }
+      for (let pass = 0; pass < weeks.length; pass++) {
+        let changed = false;
+        weeks.forEach((w, i) => {
+          if (w.num != null) return;
+          if (i > 0 && weeks[i - 1].num != null) { w.num = weeks[i - 1].num + 1; changed = true; }
+          else if (i < weeks.length - 1 && weeks[i + 1].num != null) { w.num = weeks[i + 1].num - 1; changed = true; }
+        });
+        if (!changed) break;
+      }
+      // Numbers must go up one by one; if they don't, the reads are unreliable, so keep the order but drop the numbers
+      if (weeks.some((w, i) => i > 0 && w.num != null && weeks[i - 1].num != null && w.num !== weeks[i - 1].num + 1)) {
+        const nums = weeks.map(w => w.num);
+        const counts = {};
+        nums.forEach((n, i) => { if (n != null) { const base = n - i; counts[base] = (counts[base] || 0) + 1; } });
+        const base = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+        if (base !== undefined && counts[base] > weeks.length / 2) weeks.forEach((w, i) => { w.num = +base + i; });
+        else weeks.forEach(w => { w.num = null; });
+      }
+      weeks.forEach(w => { if (w.num != null && w.num < 1) w.num = null; delete w.box; });
+    }
+
+    function discardOcr() {
+      if (!ocr) return;
+      (ocr.shots || []).forEach(s => URL.revokeObjectURL(s.imgURL));
+      if (ocr.imgURL) URL.revokeObjectURL(ocr.imgURL);
+      ocr = null;
     }
 
     // Find the table's vertical grid lines: columns of pixels that differ from the background in a long unbroken run.
@@ -2979,25 +3518,28 @@ ${sports.map(s => `<div class="sport-group">${activeSport === 'All' ? `<div clas
       const cells = [];
       for (let i = 1; i < lines.length; i++) cells.push([lines[i - 1][1] + 1, lines[i][0] - 1]);
       const widths = cells.map(c => c[1] - c[0]).sort((a, b) => a - b);
-      const median = widths[widths.length >> 1] || 0;
+      const mid = widths[widths.length >> 1] || 0;
       // Drop the slivers between double lines
-      return cells.filter(c => c[1] - c[0] > median * 0.3);
+      return cells.filter(c => c[1] - c[0] > mid * 0.3);
     }
 
     function median(a) { const s = [...a].sort((x, y) => x - y); return s[s.length >> 1]; }
 
-    // Work out the codes, their days, the week number and the plan's totals from OCR words and table cells
-    function readWeek(words, cells) {
+    // Work out weeks, codes, days and the plan's printed totals from OCR words and table cells.
+    // A plan table has one block per week (a row per sport) with the week number on the left.
+    function readPlan(words, cells) {
       const toks = words.map(wd => {
         const { x0, x1, y0, y1 } = wd.bbox;
-        return { text: wd.text.trim(), clean: wd.text.replace(/[|!\[\]{}()_.,;:'"`~]/g, ''), x0, x1, y0, y1, xc: (x0 + x1) / 2, yc: (y0 + y1) / 2 };
-      }).filter(t => t.text);
+        return { text: wd.text.trim().replace(/[|]/g, ''), clean: wd.text.replace(/[|!\[\]{}()_.,;:'"`~]/g, ''), x0, x1, y0, y1, xc: (x0 + x1) / 2, yc: (y0 + y1) / 2 };
+      }).filter(t => t.clean);
       toks.sort((a, b) => Math.abs(a.yc - b.yc) > (a.y1 - a.y0) / 2 ? a.yc - b.yc : a.x0 - b.x0);
-      const codes = [], unknown = [], labels = [];
+      const codes = [], unknown = [], labels = [], heads = [];
       for (let i = 0; i < toks.length; i++) {
         const t = toks[i];
         const sport = SPORT_WORDS[t.clean.toLowerCase()];
         if (sport) { labels.push({ ...t, sport }); continue; }
+        const dm = /^(mon|tue|wed|thu|fri|sat|sun)[a-z]*$/i.exec(t.clean);
+        if (dm) { heads.push({ ...t, day: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].indexOf(dm[1].toLowerCase()) }); continue; }
         let code = matchCode(t.clean);
         const n = toks[i + 1];
         const hgt = t.y1 - t.y0;
@@ -3008,56 +3550,116 @@ ${sports.map(s => `<div class="sport-group">${activeSport === 'All' ? `<div clas
         if (code) codes.push({ ...t, code });
         else if (looksLikeCode(t.clean)) unknown.push(t.clean);
       }
+      if (!codes.length) return { weeks: [], unknown, hasDays: false, textHeight: 0 };
+      const hgt = median(codes.map(c => c.y1 - c.y0));
 
+      // Day columns: the seven cells after the sport labels, or before the totals, or under day-name headers
       const cellOf = x => cells.findIndex(c => x >= c[0] && x <= c[1]);
       const isTotal = s => /^(\d{1,2}:\d{2}|\d{1,3}(,?\d{3})?|\d+\.\d+)$/.test(s);
-      let dayCells = null;
-      if (cells.length && codes.length) {
+      let dayOf = null, right = Math.max(...codes.map(c => c.x1));
+      if (cells.length) {
+        let dayCells = null;
         const labelCells = labels.map(l => cellOf(l.xc)).filter(i => i >= 0);
         if (labelCells.length) {
           const lc = median(labelCells);
           if (lc + 7 < cells.length) dayCells = cells.slice(lc + 1, lc + 8);
         } else {
-          // No sport labels: the totals column comes right after Sunday
           const lastCodeCell = Math.max(...codes.map(c => cellOf(c.xc)));
-          const totalCells = toks.filter(t => isTotal(t.text.replace(/[|]/g, ''))).map(t => cellOf(t.xc)).filter(i => i > lastCodeCell);
+          const totalCells = toks.filter(t => isTotal(t.text)).map(t => cellOf(t.xc)).filter(i => i > lastCodeCell);
           const tc = totalCells.length ? Math.min(...totalCells) : -1;
           if (tc >= 7) dayCells = cells.slice(tc - 7, tc);
           else if (cells.length === 7) dayCells = cells;
         }
+        if (dayCells) {
+          dayOf = x => dayCells.findIndex(r => x >= r[0] && x <= r[1]);
+          right = dayCells[6][1];
+        }
       }
-      codes.forEach(c => {
-        c.day = dayCells ? dayCells.findIndex(r => c.xc >= r[0] && c.xc <= r[1]) : POOL;
-      });
-      const hasDays = codes.some(c => c.day >= 0);
-      // Day by day, top to bottom; without days keep the screenshot's left-to-right order
-      codes.sort((a, b) => hasDays ? (a.day - b.day) || (a.yc - b.yc) : (a.xc - b.xc) || (a.yc - b.yc));
-
-      // Week number sits left of the sport labels
-      let label = '';
-      if (labels.length) {
-        const left = Math.min(...labels.map(l => l.x0));
-        const wk = toks.find(t => t.x1 < left && /^\d{1,2}$/.test(t.clean));
-        if (wk) label = 'Week ' + parseInt(wk.clean, 10);
+      if (!dayOf) {
+        const hx = {};
+        heads.forEach(h => { if (!(h.day in hx)) hx[h.day] = h.xc; });
+        const known = Object.keys(hx).map(Number).sort((a, b) => a - b);
+        if (known.length >= 4) {
+          const gaps = [];
+          for (let k = 1; k < known.length; k++) gaps.push((hx[known[k]] - hx[known[k - 1]]) / (known[k] - known[k - 1]));
+          const step = median(gaps);
+          const d0 = known[0];
+          const xOf = d => d in hx ? hx[d] : hx[d0] + (d - d0) * step;
+          dayOf = x => {
+            let best = -1, bd = Infinity;
+            for (let d = 0; d < 7; d++) { const dist = Math.abs(x - xOf(d)); if (dist < bd) { bd = dist; best = d; } }
+            return bd < step * 0.6 ? best : -1;
+          };
+          right = xOf(6) + step / 2;
+        }
       }
 
-      // The plan's own totals, the first number right of Sunday in each sport's row
-      const totals = {};
-      if (codes.length) {
-        const right = dayCells ? dayCells[6][1] : Math.max(...codes.map(c => c.x1));
-        ['Swim', 'Bike', 'Run'].forEach(s => {
-          const lab = labels.find(l => l.sport === s);
-          const ys = codes.filter(c => wOf(c.code)[4] === s).map(c => c.yc);
-          const y = lab ? lab.yc : ys.length ? median(ys) : null;
-          if (y === null) return;
-          const hgt = median(codes.map(c => c.y1 - c.y0));
-          const fits = v => s === 'Swim' ? /^\d{1,2},?\d{3}$|^\d{3}$/.test(v) : /^\d{1,2}:\d{2}$/.test(v) || (s === 'Run' && /^\d+(\.\d+)?$/.test(v) && parseFloat(v) > 0);
-          const cand = toks.filter(t => t.x0 > right && Math.abs(t.yc - y) < hgt * 0.7 && fits(t.text.replace(/[|]/g, '')))
-            .sort((a, b) => a.x0 - b.x0)[0];
-          if (cand) totals[s] = cand.text.replace(/[|]/g, '');
+      // Rows: one per sport label, or lines of codes when there are no labels
+      let rows;
+      if (labels.length) rows = labels.map(l => ({ y: l.yc, sport: l.sport })).sort((a, b) => a.y - b.y);
+      else {
+        rows = [];
+        [...codes].sort((a, b) => a.yc - b.yc).forEach(c => {
+          const r = rows[rows.length - 1];
+          if (r && c.yc - r.y < hgt * 0.8) { r.ys.push(c.yc); r.y = r.ys.reduce((a, b) => a + b) / r.ys.length; }
+          else rows.push({ y: c.yc, ys: [c.yc], sport: null });
         });
       }
-      return { found: codes.map(c => ({ code: c.code, day: c.day })), unknown: [...new Set(unknown)], label, totals, hasDays };
+      const nearestRow = y => rows.reduce((b, r) => Math.abs(r.y - y) < Math.abs(b.y - y) ? r : b, rows[0]);
+      codes.forEach(c => { c.row = nearestRow(c.yc); });
+      rows.forEach(r => {
+        if (r.sport) return;
+        const n = {};
+        codes.filter(c => c.row === r).forEach(c => { const s = wOf(c.code)[4]; n[s] = (n[s] || 0) + 1; });
+        r.sport = Object.keys(n).sort((a, b) => n[b] - n[a])[0] || null;
+      });
+
+      // Weeks: with sport labels, a new week starts when the sport order starts over (Swim, Cycle, Run);
+      // without them, each line of codes goes with the nearest week number on the left
+      const leftX = Math.min(...(labels.length ? labels : codes).map(t => t.x0));
+      const nums = toks.filter(t => t.x1 < leftX && /^\d{1,2}$/.test(t.clean) && t.yc > rows[0].y - hgt * 3);
+      const weeks = [];
+      if (labels.length) {
+        let prev = 99, wk = null;
+        rows.forEach(r => {
+          const o = SPORTS.indexOf(r.sport);
+          if (!wk || o <= prev) { wk = { num: null, found: [], totals: {}, rows: [] }; weeks.push(wk); }
+          prev = o;
+          wk.rows.push(r);
+          r.wk = wk;
+        });
+      } else if (nums.length) {
+        nums.forEach(n => weeks.push({ num: null, found: [], totals: {}, rows: [], ny: n.yc }));
+        rows.forEach(r => { r.wk = weeks.reduce((b, w) => Math.abs(w.ny - r.y) < Math.abs(b.ny - r.y) ? w : b, weeks[0]); r.wk.rows.push(r); });
+      } else {
+        const wk = { num: null, found: [], totals: {}, rows };
+        weeks.push(wk);
+        rows.forEach(r => { r.wk = wk; });
+      }
+      // Each week's area, and the number read inside it
+      const numCell = cells.length && labels.length ? cells[median(labels.map(l => cellOf(l.xc))) - 1] : null;
+      weeks.forEach(wk => {
+        const top = wk.rows[0].y - hgt * 0.9, bottom = wk.rows[wk.rows.length - 1].y + hgt * 0.9;
+        wk.box = numCell ? { left: numCell[0] + 3, top, width: numCell[1] - numCell[0] - 6, height: bottom - top } : { left: 0, top, width: Math.max(1, leftX - 6), height: bottom - top };
+        const n = nums.find(t => t.yc >= top && t.yc <= bottom);
+        if (n) wk.num = parseInt(n.clean, 10);
+      });
+      const hasDays = !!dayOf && codes.some(c => dayOf(c.xc) >= 0);
+      codes.forEach(c => { c.day = hasDays ? dayOf(c.xc) : POOL; });
+      // Group by week, then day by day (top to bottom within a day)
+      weeks.forEach(wk => {
+        const mine = codes.filter(c => c.row.wk === wk);
+        mine.sort((a, b) => hasDays ? (a.day - b.day) || (a.yc - b.yc) : (a.xc - b.xc) || (a.yc - b.yc));
+        wk.found = mine.map(c => ({ code: c.code, day: c.day, off: false }));
+      });
+      // The plan's own totals: the first number right of Sunday in each sport's row
+      rows.forEach(r => {
+        if (!r.sport) return;
+        const fits = v => r.sport === 'Swim' ? /^\d{1,2},?\d{3}$|^\d{3}$/.test(v) : /^\d{1,2}:\d{2}$/.test(v) || (r.sport === 'Run' && /^\d{1,3}(\.\d+)?$/.test(v) && parseFloat(v) > 0);
+        const cand = toks.filter(t => t.x0 > right && Math.abs(t.yc - r.y) < hgt * 0.7 && fits(t.text)).sort((a, b) => a.x0 - b.x0)[0];
+        if (cand) r.wk.totals[r.sport] = cand.text.replace(/,/g, '');
+      });
+      return { weeks: weeks.filter(w => w.found.length).map(w => ({ num: w.num, found: w.found, totals: w.totals, box: w.box })), unknown: [...new Set(unknown)], hasDays, textHeight: hgt };
     }
 
     // ---- Totals ----
@@ -3083,35 +3685,215 @@ ${sports.map(s => `<div class="sport-group">${activeSport === 'All' ? `<div clas
       return m ? +m[1] * 60 + +m[2] : null;
     }
 
-    // Compare a sport's total with the number the plan printed, to catch a workout the screenshot reader missed
+    function fmtTotal(sport, t) {
+      if (sport === 'Swim') return String(t.Swim);
+      const m = t[sport];
+      return sport === 'Run' && t.RunMi && !m ? String(+t.RunMi.toFixed(1)) : Math.floor(m / 60) + ':' + String(Math.round(m % 60)).padStart(2, '0');
+    }
+
     // true when the workouts add up to the plan's printed total, false when they don't, null when it can't tell
     function compareTotal(sport, want, t) {
       let have = null, wantN = null;
-      if (sport === 'Swim') { wantN = parseInt(want.replace(/,/g, ''), 10); have = t.Swim; }
+      if (sport === 'Swim') { wantN = parseInt(String(want).replace(/,/g, ''), 10); have = t.Swim; }
       else if (parseClock(want) !== null) { wantN = parseClock(want); have = t[sport]; }
       else if (sport === 'Run' && t.RunMi) { wantN = parseFloat(want); have = t.RunMi; }
       if (have === null || isNaN(wantN)) return null;
       return Math.abs(have - wantN) < 0.01;
     }
 
-    function totalCheck(sport, t) {
-      const want = plan.totals && plan.totals[sport];
-      if (!want) return '';
-      const ok = compareTotal(sport, want, t);
-      return ok === true
-        ? `<span class="ptotal-check ok">&#10003; Matches plan</span>`
-        : `<span class="ptotal-check${ok === false ? ' off' : ''}">Plan says ${esc(want)}</span>`;
-    }
-
-    function totalsHTML() {
-      const t = sumTotals(plan.items);
-      const box = (name, value, sport) => `<div class="ptotal"><span class="label">${name}</span><span class="num">${value}</span>${totalCheck(sport, t)}</div>`;
-      const has = s => plan.items.some(it => wOf(it.code)[4] === s) || (plan.totals && plan.totals[s]);
+    function totalsHTML(w) {
+      const t = sumTotals(w.items);
+      const check = sport => {
+        const want = w.totals[sport];
+        if (!want) return '';
+        const ok = compareTotal(sport, want, t);
+        return ok === true
+          ? `<span class="ptotal-check ok">&#10003; Matches plan</span>`
+          : `<span class="ptotal-check${ok === false ? ' off' : ''}">Plan says ${esc(want)}</span>`;
+      };
+      const box = (name, value, sport) => `<div class="ptotal"><span class="label">${name}</span><span class="num">${value}</span>${check(sport)}</div>`;
+      const has = s => w.items.some(it => wOf(it.code)[4] === s) || w.totals[s];
       const out = [];
       if (has('Swim')) out.push(box('Swim', t.Swim.toLocaleString() + '<small style="font-size:.8rem;color:var(--text-2);margin-left:3px">yds</small>', 'Swim'));
       if (has('Bike')) out.push(box('Bike', fmtMinutes(t.Bike), 'Bike'));
       if (has('Run')) out.push(box('Run', [t.Run ? fmtMinutes(t.Run) : '', t.RunMi ? +t.RunMi.toFixed(1) + ' mi' : ''].filter(Boolean).join(' + ') || '0 min', 'Run'));
       return out.length ? `<div class="plan-totals">${out.join('')}</div>` : '';
+    }
+
+    // ---- Sending a plan to another device: the whole plan, compressed, in the link ----
+    function b64url(bytes) {
+      let s = '';
+      for (let i = 0; i < bytes.length; i += 8192) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+      return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    function unb64url(str) {
+      const s = atob(str.replace(/-/g, '+').replace(/_/g, '/'));
+      return Uint8Array.from(s, c => c.charCodeAt(0));
+    }
+    async function pipeBytes(bytes, stream) {
+      return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
+    }
+
+    async function encodePlan(p) {
+      const enc = it => it.code + (it.planDay !== it.day ? '~' + (it.planDay + 1) : '');
+      const o = {
+        v: 1, n: p.name, r: p.race,
+        w: p.weeks.map(w => [
+          w.num == null ? '' : w.num,
+          (w.brk ? 1 : 0) | (w.rep ? 2 : 0),
+          [POOL, 0, 1, 2, 3, 4, 5, 6].map(d => w.items.filter(it => it.day === d).map(enc).join(',')).join('.'),
+          Object.entries(w.totals).map(([k, v]) => k[0] + v).join(',')
+        ])
+      };
+      const bytes = new TextEncoder().encode(JSON.stringify(o));
+      if (window.CompressionStream) return 'z' + b64url(await pipeBytes(bytes, new CompressionStream('deflate-raw')));
+      return 'j' + b64url(bytes);
+    }
+
+    async function decodePlan(s) {
+      const bytes = s[0] === 'z' ? await pipeBytes(unb64url(s.slice(1)), new DecompressionStream('deflate-raw')) : unb64url(s.slice(1));
+      const o = JSON.parse(new TextDecoder().decode(bytes));
+      const SP = { S: 'Swim', B: 'Bike', R: 'Run' };
+      return cleanPlan({
+        name: o.n, race: o.r,
+        weeks: o.w.map(([num, f, items, tot]) => ({
+          num: num === '' ? null : num, brk: !!(f & 1), rep: !!(f & 2),
+          items: String(items).split('.').flatMap((bucket, b) => bucket ? bucket.split(',').map(t => {
+            const [code, pd] = t.split('~');
+            return { code, day: b - 1, planDay: pd === undefined ? b - 1 : +pd - 1 };
+          }) : []),
+          totals: Object.fromEntries((tot ? tot.split(',') : []).filter(t => SP[t[0]]).map(t => [SP[t[0]], t.slice(1)]))
+        }))
+      });
+    }
+
+    async function openShare() {
+      sharing = { url: null, svg: null };
+      renderPlanner();
+      const url = location.origin + location.pathname + '#import=' + await encodePlan(plan);
+      if (!sharing) return;
+      sharing.url = url;
+      renderPlanner();
+      try {
+        const qrcode = await loadScript(QR_LIB, 'qrcode');
+        const qr = qrcode(0, 'L');
+        qr.addData(url);
+        qr.make();
+        if (sharing) sharing.svg = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true, alt: 'QR code for the plan link' });
+      } catch (e) {
+        if (sharing) sharing.qrFailed = true;
+      }
+      renderPlanner();
+    }
+
+    async function checkImportLink() {
+      const m = /^#import=([jz][A-Za-z0-9_-]+)$/.exec(location.hash);
+      if (!m) return;
+      pendingImport = 'loading';
+      history.replaceState(null, '', location.pathname + '?plan');
+      try {
+        const p = await decodePlan(m[1]);
+        pendingImport = p.weeks.length ? p : 'error';
+      } catch (e) { pendingImport = 'error'; }
+      if (document.body.classList.contains('planning')) renderPlanner();
+    }
+
+    // ---- Changing the plan's weeks ----
+    // Race day stays put, so adding a week moves the earlier weeks a week earlier and removing one moves them later.
+    let pendingChange = null; // a week change waiting on "keep race day or move it?"
+
+    function applyPlan(p) {
+      plan = p;
+      savePlan();
+      openMenu = null;
+      pendingChange = null;
+      renderPlanner();
+    }
+
+    // dir: +1 when the change adds a week, -1 when it removes one
+    function changeWeeks(mutate, dir, question) {
+      const draft = { ...plan, weeks: [...plan.weeks] };
+      mutate(draft.weeks);
+      const before = currentWeekKey(plan), after = currentWeekKey(draft);
+      if (before === null || before === after) {
+        if (question && !confirm(question)) return;
+        applyPlan(draft);
+        return;
+      }
+      // The change reaches this week: let them choose between keeping race day and keeping this week
+      const name = (key, p) => key === 'before' ? 'before the plan starts' : key === 'after' ? 'after race week' : (() => { const i = p.weeks.findIndex(w => w.id === key); return weekLabel(p.weeks[i], i); })();
+      const day = d => fmtDate(d, { weekday: 'short', month: 'short', day: 'numeric' });
+      const race = parseDate(plan.race);
+      const moved = { ...draft, race: isoDate(addDays(race, dir * 7)) };
+      pendingChange = {
+        question: question || (dir > 0 ? 'This adds a week to the plan.' : 'This takes a week out of the plan.'),
+        options: [
+          { label: `Keep race day on ${day(race)}`, sub: `Earlier weeks move a week ${dir > 0 ? 'earlier' : 'later'}, so this week becomes ${name(after, draft)}.`, plan: draft },
+          { label: `Move race day to ${day(addDays(race, dir * 7))}`, sub: `This week stays ${name(currentWeekKey(moved), moved)}, and everything after moves a week ${dir > 0 ? 'later' : 'earlier'}.`, plan: moved }
+        ]
+      };
+      renderPlanner();
+    }
+
+    function changeSheetHTML() {
+      return `<div class="sheet-backdrop" data-act="change-cancel"></div>
+<div class="sheet" role="dialog" aria-modal="true" aria-label="Change the plan">
+<div class="sheet-q">${esc(pendingChange.question)}</div>
+${pendingChange.options.map((o, i) => `<button class="sheet-opt" data-act="change-opt" data-i="${i}"><span class="sheet-opt-label">${esc(o.label)}</span><span class="sheet-opt-sub">${esc(o.sub)}</span></button>`).join('')}
+<button class="btn" data-act="change-cancel" style="width:100%;margin-top:4px">Cancel</button></div>`;
+    }
+
+    function weekAction(act, id) {
+      const i = plan.weeks.findIndex(w => w.id === id);
+      if (i < 0) return;
+      const w = plan.weeks[i];
+      if (act === 'repeat') changeWeeks(ws => ws.splice(i + 1, 0, {
+        id: uid(), num: w.num, brk: false, rep: true, totals: { ...w.totals },
+        items: w.items.map(it => ({ id: uid(), code: it.code, day: it.planDay, planDay: it.planDay }))
+      }), 1, `Repeat ${weekLabel(w, i)} right after it.`);
+      else if (act === 'break') changeWeeks(ws => ws.splice(i + 1, 0, { id: uid(), num: null, brk: true, rep: false, totals: {}, items: [] }), 1, `Add a break week after ${weekLabel(w, i)}.`);
+      else if (act === 'remove') changeWeeks(ws => ws.splice(i, 1), -1, `Remove ${weekLabel(w, i)}${w.items.length ? ' and its workouts' : ''} from the plan?`);
+      else if (act === 'reset') { w.items.forEach(it => it.day = it.planDay); w.items.sort((a, b) => a.day - b.day); savePlan(); openMenu = null; renderPlanner(); }
+    }
+
+    function shiftPlan(days) {
+      const r = parseDate(plan.race);
+      if (!r) return;
+      plan.race = isoDate(addDays(r, days));
+      savePlan();
+      renderPlanner();
+    }
+
+    // Put screenshot weeks into the plan: "replace" starts over, "add" fills in or adds weeks by number
+    function buildPlan(mode) {
+      const raceEl = document.getElementById('buildRace');
+      const byNum = new Map(), loose = [];
+      ocr.shots.forEach(s => s.weeks.forEach(w => {
+        const wk = { id: uid(), num: w.num, brk: false, rep: false, totals: { ...w.totals }, items: w.found.filter(f => !f.off).map(f => ({ id: uid(), code: f.code, day: f.day, planDay: f.day })) };
+        if (!wk.items.length) return;
+        // The same week in two overlapping screenshots: keep the fuller read
+        if (w.num == null) loose.push(wk);
+        else if (!byNum.has(w.num) || byNum.get(w.num).items.length < wk.items.length) byNum.set(w.num, wk);
+      }));
+      const fresh = [...byNum.values()].sort((a, b) => a.num - b.num).concat(loose);
+      if (mode === 'add') {
+        fresh.forEach(wk => {
+          const same = wk.num != null && plan.weeks.find(x => x.num === wk.num && !x.rep && !x.brk);
+          if (same) { same.items = wk.items; same.totals = wk.totals; return; }
+          if (wk.num == null) { plan.weeks.push(wk); return; }
+          let at = 0;
+          plan.weeks.forEach((x, j) => { if (x.num != null && x.num < wk.num) at = j + 1; });
+          plan.weeks.splice(at, 0, wk);
+        });
+      } else plan = { name: plan.name, race: plan.race, weeks: fresh };
+      if (raceEl && raceEl.value) plan.race = raceEl.value;
+      savePlan();
+      discardOcr();
+      importOpen = false;
+      history.replaceState(history.state, '', '?plan=all');
+      view = { mode: 'plan', weekId: null };
+      renderPlanner();
+      window.scrollTo(0, 0);
     }
 
     // ---- Rendering ----
@@ -3130,123 +3912,275 @@ ${renderProfile(workoutSegs(w), 'mini')}
 </div>`;
     }
 
-    function laneHTML(day) {
-      const items = plan.items.filter(it => it.day === day);
+    function laneHTML(w, day, mon, raceDay) {
+      const items = w.items.filter(it => it.day === day);
       const pool = day === POOL;
       if (pool && !items.length) return '';
-      const sum = pool ? `${items.length} left` : amountSummary(items);
-      return `<section class="lane${pool ? ' pool' : ''}" data-day="${day}">
-<div class="lane-head"><span class="lane-day">${pool ? 'To place' : DAYS[day]}</span><span class="lane-sum">${sum}</span></div>
+      const date = mon && !pool ? addDays(mon, day) : null;
+      const today = date && daysBetween(date, startOfDay(new Date())) === 0;
+      const race = date && raceDay && daysBetween(date, raceDay) === 0;
+      return `<section class="lane${pool ? ' pool' : ''}${today ? ' today' : ''}" data-day="${day}">
+<div class="lane-head"><span class="lane-day">${pool ? 'To place' : DAYS[day]}${date ? ` <span class="lane-date">${date.getDate()}</span>` : ''}</span>${today ? '<span class="today-tag">Today</span>' : ''}${race ? '<span class="race-tag">Race day</span>' : ''}<span class="lane-sum">${pool ? `${items.length} left` : amountSummary(items)}</span></div>
 <div class="lane-cards">${items.length ? items.map(planCardHTML).join('') : '<div class="lane-empty">Rest day</div>'}</div>
 </section>`;
     }
 
+    function weekHTML(i) {
+      const w = plan.weeks[i];
+      const n = plan.weeks.length;
+      const mon = weekMonday(i);
+      const ti = todayIndex();
+      const raceDay = parseDate(plan.race);
+      const isRaceWeek = raceDay && i === n - 1;
+      const canReset = w.items.some(it => it.planDay >= 0 && it.planDay !== it.day);
+      const when = mon ? `${fmtDate(mon)} – ${fmtDate(addDays(mon, 6))}` : '';
+      const status = ti === null ? '' : i === ti ? '<span class="today-tag">This week</span>' : i < ti ? '<span class="meta">Done</span>' : '';
+      return `<div class="detail-bar">
+<button class="icon-btn" data-act="close" aria-label="Back">${ICON_BACK}</button>
+<button class="link-btn" data-act="to-plan">Whole plan</button>
+</div>
+<div class="detail-kicker"><span>${esc(plan.name || 'Training plan')} · ${i + 1} of ${n}</span></div>
+<div class="week-title-row">
+<h1 class="week-title">${weekLabel(w, i)}</h1>
+<div class="week-nav"><button class="icon-btn" data-act="goto-week" data-i="${i - 1}" aria-label="Previous week"${i > 0 ? '' : ' disabled'}>${ICON_BACK}</button><button class="icon-btn" data-act="goto-week" data-i="${i + 1}" aria-label="Next week"${i < n - 1 ? '' : ' disabled'}>${ICON_NEXT}</button></div>
+</div>
+<div class="week-sub">${when ? `<span>${when}</span>` : '<button class="link-btn" data-act="to-plan">Set race day to see dates</button>'}${status}${isRaceWeek ? '<span class="race-tag">Race week</span>' : ''}</div>
+${totalsHTML(w)}
+${w.brk && !w.items.length ? '<p class="plan-help">A break week: nothing planned. You can still add workouts below.</p>' : '<p class="plan-help">Drag a card by its handle, or pick a day from its menu. Tap a workout to see its details.</p>'}
+<div class="board">${laneHTML(w, POOL, mon, raceDay)}${DAYS.map((_, d) => laneHTML(w, d, mon, raceDay)).join('')}</div>
+${typeOpen ? `<div class="import" style="margin:14px 0 0"><div class="import-head"><span class="label">Add workouts to this week</span><button class="link-btn quiet" data-act="close-type">Close</button></div>
+<div class="type-row"><input id="typeCodes" placeholder="e.g. RF3 SF2" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button class="btn" data-act="add-typed">Add</button></div>
+${importMsg ? `<div class="import-msg${importMsg.warn ? ' warn' : ''}">${importMsg.text}</div>` : ''}</div>` : ''}
+<div class="plan-actions">
+${canReset ? '<button class="btn" data-act="reset-days">Back to the plan\'s days</button>' : ''}
+${w.items.length ? '<button class="btn" data-act="unplace">Unplace all</button>' : ''}
+${typeOpen ? '' : '<button class="btn" data-act="open-type">Add workouts</button>'}
+${w.items.length ? '<button class="btn" data-act="copy">Copy week</button>' : ''}
+</div>`;
+    }
+
+    function readTables(s, si) {
+      const codeBtn = (f, wi, i) => `<button class="rg-code${f.off ? ' off' : ''}" data-act="toggle-found" data-s="${si}" data-w="${wi}" data-i="${i}" aria-pressed="${!f.off}" title="${f.off ? 'Left out: tap to keep' : 'Tap to leave out'}">${fmtCode(f.code)}</button>`;
+      const label = wk => wk.num != null ? 'Wk ' + wk.num : 'Week';
+      const checks = wk => {
+        const t = sumTotals(wk.found.filter(f => !f.off));
+        const res = {};
+        SPORTS.forEach(sp => { if (wk.totals[sp]) res[sp] = compareTotal(sp, wk.totals[sp], t); });
+        return { t, res };
+      };
+      const mark = ok => ok === true ? ' &#10003;' : ok === false ? ' &#10007;' : '';
+      const cls = ok => ok === true ? ' ok' : ok === false ? ' off' : '';
+      if (!s.hasDays) {
+        return `<div class="rg-loose">${s.weeks.map((wk, wi) => `<span class="meta">${label(wk)}</span>${wk.found.map((f, i) => codeBtn(f, wi, i)).join('')}`).join('')}</div>`;
+      }
+      // The screenshot's own shape on wider screens: a row per sport in each week
+      const wide = `<table class="read-grid rg-h"><thead><tr><th></th><th></th>${DAYS.map(d => `<th>${d}</th>`).join('')}<th>Total</th></tr></thead><tbody>
+${s.weeks.map((wk, wi) => {
+        const { res } = checks(wk);
+        const sports = SPORTS.filter(sp => wk.found.some(f => wOf(f.code)[4] === sp) || wk.totals[sp]);
+        return sports.map((sp, si2) => `<tr class="${si2 === 0 ? 'wk-first' : ''}">${si2 === 0 ? `<th rowspan="${sports.length}" class="rg-wk">${label(wk)}</th>` : ''}<th>${sp}</th>
+${DAYS.map((_, d) => `<td>${wk.found.map((f, i) => f.day === d && wOf(f.code)[4] === sp ? codeBtn(f, wi, i) : '').join('')}</td>`).join('')}
+<td class="rg-total${cls(res[sp])}">${wk.totals[sp] ? esc(wk.totals[sp]) + mark(res[sp]) : '&ndash;'}</td></tr>`).join('');
+      }).join('')}</tbody></table>`;
+      // Phones: a row per week, with one check for its totals
+      const narrow = `<table class="read-grid rg-n"><thead><tr><th></th>${DAYS.map(d => `<th>${d}</th>`).join('')}<th aria-label="Totals"></th></tr></thead><tbody>
+${s.weeks.map((wk, wi) => {
+        const vals = Object.values(checks(wk).res);
+        const ok = vals.includes(false) ? false : vals.includes(true) ? true : null;
+        return `<tr><th class="rg-wk">${label(wk)}</th>${DAYS.map((_, d) => `<td>${wk.found.map((f, i) => f.day === d ? codeBtn(f, wi, i) : '').join('')}</td>`).join('')}<td class="rg-total${cls(ok)}">${mark(ok) || '&ndash;'}</td></tr>`;
+      }).join('')}</tbody></table>`;
+      const loose = s.weeks.flatMap((wk, wi) => wk.found.map((f, i) => f.day < 0 ? codeBtn(f, wi, i) : '')).join('');
+      const misses = s.weeks.flatMap(wk => {
+        const { t, res } = checks(wk);
+        return SPORTS.filter(sp => res[sp] === false).map(sp => `<li>${label(wk)} ${sp}: plan says ${esc(wk.totals[sp])}, these add up to ${fmtTotal(sp, t)}</li>`);
+      });
+      return `<div class="rg-wrap">${wide}${narrow}</div>
+${loose ? `<div class="rg-loose"><span class="meta">No day</span>${loose}</div>` : ''}
+${misses.length ? `<ul class="rg-misses">${misses.join('')}</ul>` : ''}`;
+    }
+
     function importHTML() {
-      const replacing = plan.items.length > 0;
-      const close = replacing ? '<button class="link-btn quiet" data-act="close-import">Close</button>' : '';
+      const has = plan.weeks.length > 0;
       if (ocr && ocr.status === 'reading') {
-        return `<div class="import"><div class="import-head"><span class="label">Reading your screenshot</span></div>
-<img class="shot" src="${ocr.imgURL}" alt="Your screenshot">
-<div class="ocr-status"><span class="ocr-step">${ocr.step}</span><div class="ocr-bar"><span style="width:${Math.round(ocr.progress * 100)}%"></span></div></div></div>`;
+        return `<div class="import"><div class="import-head"><span class="label">Reading screenshot ${ocr.at + 1} of ${ocr.total}</span><button class="link-btn quiet" data-act="cancel-ocr">Cancel</button></div>
+${ocr.imgURL ? `<div class="shot-wrap"><img class="shot" src="${ocr.imgURL}" alt="Your screenshot"></div>` : ''}
+<div class="ocr-status" style="margin-top:12px"><span class="ocr-step">${ocr.step}</span><div class="ocr-bar"><span style="width:${Math.round(ocr.progress * 100)}%"></span></div></div></div>`;
       }
       if (ocr && ocr.status === 'review') {
-        const kept = ocr.found.filter(f => !f.off);
-        const codeBtn = (f, i) => `<button class="rg-code${f.off ? ' off' : ''}" data-act="toggle-found" data-i="${i}" aria-pressed="${!f.off}" title="${f.off ? 'Left out: tap to keep' : 'Tap to leave out'}">${fmtCode(f.code)}</button>`;
-        const sports = ['Swim', 'Bike', 'Run'].filter(sp => ocr.found.some(f => wOf(f.code)[4] === sp) || ocr.totals[sp]);
-        const t = sumTotals(kept);
-        const totalCell = sp => {
-          const want = ocr.totals[sp];
-          if (!want) return '<td class="rg-total">&ndash;</td>';
-          const ok = compareTotal(sp, want, t);
-          return `<td class="rg-total${ok === true ? ' ok' : ok === false ? ' off' : ''}">${esc(want)}${ok === true ? ' &#10003;' : ok === false ? ' &#10007;' : ''}</td>`;
-        };
-        const cellCodes = (sp, d) => ocr.found.map((f, i) => f.day === d && wOf(f.code)[4] === sp ? codeBtn(f, i) : '').join('');
-        // Phones get days as rows; wider screens get the screenshot's own shape
-        const gridV = `<table class="read-grid rg-v">
-<thead><tr><th></th>${sports.map(sp => `<th>${sp}</th>`).join('')}</tr></thead>
-<tbody>${DAYS.map((d, di) => `<tr><th>${d}</th>${sports.map(sp => `<td>${cellCodes(sp, di)}</td>`).join('')}</tr>`).join('')}
-<tr class="rg-total-row"><th>Total</th>${sports.map(totalCell).join('')}</tr></tbody></table>`;
-        const grid = ocr.hasDays ? `<div class="rg-wrap">${gridV}<table class="read-grid rg-h">
-<thead><tr><th></th>${DAYS.map(d => `<th>${d}</th>`).join('')}<th>Total</th></tr></thead>
-<tbody>${sports.map(sp => `<tr><th>${sp}</th>${DAYS.map((_, d) => `<td>${cellCodes(sp, d)}</td>`).join('')}${totalCell(sp)}</tr>`).join('')}</tbody>
-</table></div>` : '';
-        const loose = ocr.found.map((f, i) => f.day < 0 ? codeBtn(f, i) : '').join('');
-        const mismatch = ocr.hasDays && sports.some(sp => ocr.totals[sp] && compareTotal(sp, ocr.totals[sp], t) === false);
+        const allWeeks = ocr.shots.flatMap((s, si) => s.weeks.map((wk, wi) => ({ wk, si, wi })));
+        const kept = allWeeks.reduce((n, x) => n + x.wk.found.filter(f => !f.off).length, 0);
+        const weekOpts = allWeeks.map(x => `<option value="${x.si}:${x.wi}">${x.wk.num != null ? 'Wk ' + x.wk.num : 'Week'}</option>`).join('');
         const dayOpts = `<option value="-1">No day</option>${DAYS.map((d, i) => `<option value="${i}">${d}</option>`).join('')}`;
         return `<div class="import"><div class="import-head"><span class="label">Check what was read</span><button class="link-btn quiet" data-act="cancel-ocr">Cancel</button></div>
-<div class="shot-wrap" data-act="zoom-shot" title="Tap to zoom"><img class="shot" src="${ocr.imgURL}" alt="Your screenshot"></div>
+${ocr.shots.map((s, si) => `<div class="shot-block">
+<div class="shot-wrap" data-act="zoom-shot" title="Tap to zoom"><img class="shot" src="${s.imgURL}" alt="Screenshot ${si + 1}"></div>
 <div class="read-arrow" aria-hidden="true">Read as</div>
-${ocr.label ? `<div class="read-label">${esc(ocr.label)}</div>` : ''}
-${grid}
-${loose ? `<div class="rg-loose"><span class="meta">${ocr.hasDays ? 'No day' : 'Workouts'}</span>${loose}</div>` : ''}
-${!ocr.found.length ? '<div class="import-msg warn">No workout codes found in this screenshot.</div>' : ''}
-<div class="import-msg">${kept.length} workout${kept.length !== 1 ? 's' : ''}. Compare with your screenshot above and tap a code to leave it out.${ocr.hasDays ? '' : ' Couldn\'t tell which day each falls on, so they\'ll start in "To place".'}</div>
-${mismatch ? '<div class="import-msg warn">A total doesn\'t match the plan, so a workout may have been misread or missed.</div>' : ''}
+${s.weeks.length ? readTables(s, si) : '<div class="import-msg warn">No workout codes found in this screenshot.</div>'}
+</div>`).join('')}
+<div class="import-msg">${allWeeks.length} week${allWeeks.length !== 1 ? 's' : ''}, ${kept} workout${kept !== 1 ? 's' : ''}. Compare with your screenshots and tap a code to leave it out. A &#10007; means a total doesn't match, so something was probably misread.</div>
 ${ocr.unknown.length ? `<div class="import-msg warn">Couldn't match ${ocr.unknown.map(esc).join(', ')}. Add the right code below if one is missing.</div>` : ''}
-<div class="type-row" style="margin-top:12px"><input id="foundAdd" placeholder="Missing one? Type its code" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><span class="day-pick" style="padding:0"><select id="foundDay" aria-label="Day for the added workout">${dayOpts}</select></span><button class="btn" data-act="add-found">Add</button></div>
+${ocr.errors ? `<div class="import-msg warn">${ocr.errors} screenshot${ocr.errors > 1 ? 's' : ''} couldn't be read.</div>` : ''}
+${ocr.message ? `<div class="import-msg warn">${esc(ocr.message)}</div>` : ''}
+${allWeeks.length ? `<div class="type-row" style="margin-top:12px"><input id="foundAdd" placeholder="Missing one? Code" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><span class="day-pick" style="padding:0"><select id="foundWeek" aria-label="Week">${weekOpts}</select></span><span class="day-pick" style="padding:0"><select id="foundDay" aria-label="Day">${dayOpts}</select></span><button class="btn" data-act="add-found">Add</button></div>` : ''}
 ${ocr.msg ? `<div class="import-msg warn">${esc(ocr.msg)}</div>` : ''}
-<div style="height:14px"></div>
-${ocr.hasDays ? `<label class="check-row"><input type="checkbox" id="useDays"${ocr.useDays ? ' checked' : ''}> Start with the days from the screenshot</label>` : ''}
-<div class="btn-row"><button class="btn primary" data-act="build"${kept.length ? '' : ' disabled'}>Looks right, build my week</button></div>
-<div class="import-msg">${replacing ? 'This replaces the week you have now. ' : ''}The screenshot isn't saved: it's discarded once you build the week or cancel.</div></div>`;
+<button class="link-btn" data-act="pick-file" style="margin-top:6px">+ Add another screenshot</button>
+<input type="file" id="shotInput" accept="image/*" multiple hidden>
+<label class="race-field" style="margin:10px 0 14px"><span class="label">Race day</span><input type="date" id="buildRace" value="${plan.race}"></label>
+<div class="btn-row">${has
+            ? `<button class="btn primary" data-act="build-add"${kept ? '' : ' disabled'}>Add to my plan</button><button class="btn" data-act="build-replace"${kept ? '' : ' disabled'}>Replace my plan</button>`
+            : `<button class="btn primary" data-act="build-replace"${kept ? '' : ' disabled'}>Looks right, build my plan</button>`}</div>
+<div class="import-msg">${has ? '"Add" fills in weeks by their numbers and keeps the rest of your plan. ' : ''}The screenshots aren't saved: they're discarded once you build the plan or cancel.</div></div>`;
       }
-      return `<div class="import"><div class="import-head"><span class="label">${replacing ? 'Add workouts' : 'Bring in a week'}</span>${close}</div>
+      return `<div class="import"><div class="import-head"><span class="label">${has ? 'Add screenshots' : 'Upload your plan'}</span>${has ? '<button class="link-btn quiet" data-act="close-import">Close</button>' : ''}</div>
 ${ocr && ocr.status === 'error' ? `<div class="import-msg warn" style="margin:0 0 10px">${esc(ocr.message)}</div>` : ''}
-<button class="dropzone" data-act="pick-file">${ICON_IMAGE}<span class="dropzone-title">${replacing ? 'New screenshot' : 'Add a screenshot of the week'}</span>
-<span class="dropzone-sub">Choose a file, drop it here, or paste it${replacing ? ' · replaces this week' : ''}</span></button>
-<input type="file" id="shotInput" accept="image/*" hidden>
-<div class="import-or">or type codes</div>
-<div class="type-row"><input id="typeCodes" placeholder="e.g. RAn3 SMI2 CF9 CF11 RMI2" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button class="btn" data-act="add-typed">Add</button></div>
-${importMsg ? `<div class="import-msg${importMsg.warn ? ' warn' : ''}">${importMsg.text}</div>` : ''}</div>`;
+<button class="dropzone" data-act="pick-file">${ICON_IMAGE}<span class="dropzone-title">Add screenshots of your plan</span>
+<span class="dropzone-sub">The whole plan table, in as many screenshots as it takes. Choose them, drop them here, or paste.</span></button>
+<input type="file" id="shotInput" accept="image/*" multiple hidden></div>`;
+    }
+
+    function overviewHTML() {
+      const n = plan.weeks.length;
+      const head = `<div class="detail-bar">
+<button class="icon-btn" data-act="close" aria-label="Back">${ICON_BACK}</button>
+${n ? '<span class="bar-actions"><button class="link-btn" data-act="open-import">Add screenshots</button><button class="link-btn" data-act="share">Send to phone</button></span>' : ''}
+</div>
+<div class="detail-kicker"><span>Training plan</span></div>
+<div class="plan-title-row"><input class="plan-title" id="planName" value="${esc(plan.name)}" placeholder="My plan" aria-label="Plan name" autocomplete="off"></div>`;
+      if (!n) return head + `<p class="plan-help">Upload your plan once: screenshots of the whole plan table. Each week then shows up on the calendar, and you can move that week's workouts between days.</p>${importHTML()}`;
+      const ti = todayIndex();
+      const start = weekMonday(0);
+      const raceDay = parseDate(plan.race);
+      const today = startOfDay(new Date());
+      let status = '';
+      if (ti !== null && ti < 0) status = `Starts in ${daysBetween(today, start)} day${daysBetween(today, start) !== 1 ? 's' : ''}`;
+      else if (ti !== null && ti >= n) status = 'Plan finished';
+      const rows = plan.weeks.map((w, i) => {
+        const mon = weekMonday(i);
+        const cls = ['pv-row', ti !== null && i < ti ? 'past' : '', i === ti ? 'current' : '', w.brk ? 'brk' : ''].filter(Boolean).join(' ');
+        const pool = w.items.filter(it => it.day === POOL).length;
+        const cells = DAYS.map((_, d) => {
+          const date = mon ? addDays(mon, d) : null;
+          const isToday = date && daysBetween(date, today) === 0;
+          const isRace = date && raceDay && daysBetween(date, raceDay) === 0;
+          const codes = w.items.filter(it => it.day === d).map(it => `<span class="pv-code">${fmtCode(it.code)}</span>`).join('');
+          return `<td class="${isToday ? 'today' : ''}">${codes}${isRace ? '<span class="pv-race">Race</span>' : ''}</td>`;
+        }).join('');
+        return `<tr class="${cls}" data-act="open-week" data-week="${w.id}">
+<th><span class="pv-wk">${weekShort(w, i)}${w.rep ? '<small>again</small>' : ''}</span>${mon ? `<span class="pv-date">${fmtDate(mon)}</span>` : ''}${pool ? `<span class="pv-pool">+${pool}</span>` : ''}<button class="pv-more" data-act="week-menu" data-week="${w.id}" aria-label="${weekLabel(w, i)} options" aria-expanded="${openMenu === w.id}">${ICON_MORE}</button></th>
+${w.brk && !w.items.length ? '<td colspan="7" class="pv-brk">Break week</td>' : cells}</tr>
+${openMenu === w.id ? `<tr class="pv-actions"><td colspan="8"><div class="btn-row">
+<button class="btn" data-act="open-week" data-week="${w.id}">Open</button>
+<button class="btn" data-act="wk-repeat" data-week="${w.id}">Repeat this week</button>
+<button class="btn" data-act="wk-break" data-week="${w.id}">Add a break week after</button>
+${w.items.some(it => it.planDay !== it.day) ? `<button class="btn" data-act="wk-reset" data-week="${w.id}">Back to the plan's days</button>` : ''}
+<button class="btn danger" data-act="wk-remove" data-week="${w.id}">Remove</button></div></td></tr>` : ''}`;
+      }).join('');
+      return head + `<div class="plan-meta">
+<label class="race-field"><span class="label">Race day</span><input type="date" id="raceDate" value="${plan.race}"></label>
+${raceDay ? `<div class="shift"><span class="label">Shift plan</span><div class="btn-row"><button class="btn" data-act="shift" data-days="-7">&lsaquo; A week earlier</button><button class="btn" data-act="shift" data-days="7">A week later &rsaquo;</button></div></div>` : ''}
+</div>
+<p class="plan-help">${raceDay
+          ? `${n} weeks · starts ${fmtDate(start, { weekday: 'short', month: 'short', day: 'numeric' })} · race ${fmtDate(raceDay, { weekday: 'short', month: 'short', day: 'numeric' })}${status ? ' · ' + status : ''}`
+          : `${n} weeks. <b class="warn-text">Set your race day to put the plan on the calendar.</b>`}</p>
+${sharing ? shareHTML() : ''}
+${importOpen || ocr ? importHTML() : ''}
+${ti !== null && ti >= 0 && ti < n ? `<button class="btn primary this-week-btn" data-act="open-week" data-week="${plan.weeks[ti].id}">Go to this week</button>` : ''}
+<div class="pv-wrap"><table class="pv"><thead><tr><th></th>${DAYS.map(d => `<th>${d}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+<div class="plan-actions"><button class="btn danger" data-act="delete-plan">Delete plan</button></div>`;
+    }
+
+    function shareHTML() {
+      return `<div class="import share"><div class="import-head"><span class="label">Send to your phone</span><button class="link-btn quiet" data-act="close-share">Close</button></div>
+${!sharing.url ? '<div class="import-msg">Preparing link…</div>' : `
+${sharing.svg ? `<div class="qr">${sharing.svg}</div><div class="import-msg" style="text-align:center">Scan with your phone's camera</div>` : sharing.qrFailed ? '<div class="import-msg warn">Couldn\'t make a QR code. Use the link instead.</div>' : '<div class="import-msg">Making QR code…</div>'}
+<div class="btn-row" style="justify-content:center;margin-top:12px"><button class="btn" data-act="copy-link">Copy link</button>${navigator.share ? '<button class="btn" data-act="share-link">Share link</button>' : ''}</div>
+<div class="import-msg">The link carries the whole plan, including how you've arranged each week. Each device keeps its own copy, so changes made later on one aren't sent to the other: send it again after bigger changes.</div>`}</div>`;
+    }
+
+    function importLinkHTML() {
+      const head = `<div class="detail-bar"><button class="icon-btn" data-act="close" aria-label="Back">${ICON_BACK}</button></div>
+<div class="detail-kicker"><span>Training plan</span></div>`;
+      if (pendingImport === 'loading') return head + '<p class="plan-help">Opening the plan…</p>';
+      if (pendingImport === 'error') return head + `<div class="import"><div class="import-msg warn">This link couldn't be read. Try sending it again.</div><div class="btn-row" style="margin-top:12px"><button class="btn" data-act="import-cancel">OK</button></div></div>`;
+      const p = pendingImport;
+      const race = parseDate(p.race);
+      return head + `<div class="import"><div class="import-head"><span class="label">Import a plan</span></div>
+<div class="read-label">${esc(p.name || 'Training plan')}</div>
+<div class="import-msg">${p.weeks.length} weeks, ${p.weeks.reduce((n, w) => n + w.items.length, 0)} workouts${race ? ', race day ' + fmtDate(race, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) : ''}.</div>
+${plan.weeks.length ? '<div class="import-msg warn">This replaces the plan on this device.</div>' : ''}
+<div class="btn-row" style="margin-top:14px"><button class="btn primary" data-act="import-ok">Import plan</button><button class="btn" data-act="import-cancel">Cancel</button></div></div>`;
+    }
+
+    function viewIndex() {
+      if (view.mode !== 'week') return -1;
+      return plan.weeks.findIndex(w => w.id === view.weekId);
     }
 
     function renderPlanner() {
-      const empty = !plan.items.length;
-      const showImport = empty || importOpen || (ocr && ocr.status !== 'error' ? true : false);
-      const canReset = plan.items.some(it => it.planDay >= 0 && it.planDay !== it.day);
-      plannerEl.innerHTML = `<div class="detail-bar">
-<button class="icon-btn" data-act="close" aria-label="Back">${ICON_BACK}</button>
-${empty || showImport ? '' : '<button class="link-btn" data-act="open-import">+ Add workouts</button>'}
-</div>
-<div class="detail-kicker"><span>Week planner</span></div>
-<div class="plan-title-row"><input class="plan-title" id="planTitle" value="${esc(plan.label || '')}" placeholder="This week" aria-label="Week name" autocomplete="off"></div>
-${empty ? '' : totalsHTML()}
-${showImport ? importHTML() : ''}
-${empty ? '' : `<p class="plan-help">Drag a card by its handle, or pick a day from its menu. Tap a workout to see its details.</p>
-<div class="board">${laneHTML(POOL)}${DAYS.map((_, d) => laneHTML(d)).join('')}</div>
-<div class="plan-actions">
-${canReset ? '<button class="btn" data-act="reset-days">Back to the plan\'s days</button>' : ''}
-<button class="btn" data-act="unplace">Unplace all</button>
-<button class="btn" data-act="copy">Copy week</button>
-<button class="btn" data-act="clear">Start a new week</button>
-</div>`}`;
+      if (pendingImport) { plannerEl.innerHTML = importLinkHTML(); return; }
+      const i = viewIndex();
+      plannerEl.innerHTML = (i >= 0 ? weekHTML(i) : overviewHTML()) + (pendingChange ? changeSheetHTML() : '');
     }
 
-    // ---- Changes ----
+    // The page to open: this week once the plan is on the calendar, otherwise the whole plan
+    function defaultView() {
+      const ti = todayIndex();
+      if (ti !== null && ti >= 0 && ti < plan.weeks.length) return { mode: 'week', weekId: plan.weeks[ti].id };
+      return { mode: 'plan', weekId: null };
+    }
+
+    function routePlanner(param) {
+      if (param === 'all') view = { mode: 'plan', weekId: null };
+      else if (param && plan.weeks.some(w => w.id === param)) view = { mode: 'week', weekId: param };
+      else view = defaultView();
+    }
+
+    function goWeek(id, push) {
+      const url = '?plan=' + encodeURIComponent(id);
+      if (push) history.pushState({ fromList: true }, '', url); else history.replaceState(history.state, '', url);
+      view = { mode: 'week', weekId: id };
+      typeOpen = false;
+      importMsg = null;
+      renderPlanner();
+      window.scrollTo(0, 0);
+    }
+
+    function goOverview() {
+      history.pushState({ fromList: true }, '', '?plan=all');
+      view = { mode: 'plan', weekId: null };
+      renderPlanner();
+      window.scrollTo(0, 0);
+    }
+
+    // ---- Changes within a week ----
+    function weekOfItem(id) { return plan.weeks.find(w => w.items.some(it => it.id === id)); }
+
     function moveItem(id, day, index) {
-      const i = plan.items.findIndex(x => x.id === id);
-      if (i < 0) return;
-      const [it] = plan.items.splice(i, 1);
+      const w = weekOfItem(id);
+      if (!w) return;
+      const i = w.items.findIndex(x => x.id === id);
+      const [it] = w.items.splice(i, 1);
       it.day = day;
-      const sameDay = plan.items.filter(x => x.day === day);
+      const sameDay = w.items.filter(x => x.day === day);
       let at;
-      if (index == null || index >= sameDay.length) at = sameDay.length ? plan.items.indexOf(sameDay[sameDay.length - 1]) + 1 : plan.items.length;
-      else at = plan.items.indexOf(sameDay[index]);
-      plan.items.splice(at, 0, it);
+      if (index == null || index >= sameDay.length) at = sameDay.length ? w.items.indexOf(sameDay[sameDay.length - 1]) + 1 : w.items.length;
+      else at = w.items.indexOf(sameDay[index]);
+      w.items.splice(at, 0, it);
       savePlan();
       renderPlanner();
     }
 
     function addTyped() {
+      const w = plan.weeks[viewIndex()];
       const input = document.getElementById('typeCodes');
+      if (!w || !input) return;
       const { found, unknown } = codesFromText(input.value);
-      found.forEach(c => plan.items.push(newItem(c, POOL)));
+      found.forEach(c => w.items.push({ id: uid(), code: c, day: POOL, planDay: POOL }));
       if (found.length) savePlan();
       const parts = [];
       if (found.length) parts.push(`Added ${found.join(', ')} to "To place".`);
       if (unknown.length) parts.push(`Not a workout code: ${unknown.map(esc).join(', ')}.`);
       importMsg = parts.length ? { text: parts.join(' '), warn: unknown.length > 0 } : null;
-      importOpen = true;
       renderPlanner();
       const again = document.getElementById('typeCodes');
       if (again) { if (unknown.length) again.value = unknown.join(' '); again.focus(); }
@@ -3254,39 +4188,25 @@ ${canReset ? '<button class="btn" data-act="reset-days">Back to the plan\'s days
 
     function addFound() {
       const input = document.getElementById('foundAdd');
-      const { found, unknown } = codesFromText(input.value);
+      const [si, wi] = document.getElementById('foundWeek').value.split(':').map(Number);
       const day = +document.getElementById('foundDay').value;
-      found.forEach(c => ocr.found.push({ code: c, day }));
-      if (day >= 0) ocr.hasDays = ocr.useDays = true;
+      const { found, unknown } = codesFromText(input.value);
+      found.forEach(c => ocr.shots[si].weeks[wi].found.push({ code: c, day, off: false }));
       ocr.msg = unknown.length ? `Not a workout code: ${unknown.join(', ')}` : '';
       renderPlanner();
       const again = document.getElementById('foundAdd');
       if (again) { if (unknown.length) again.value = unknown.join(' '); again.focus(); }
     }
 
-    function buildWeek() {
-      const useDays = ocr.hasDays && document.getElementById('useDays').checked;
-      plan = {
-        label: ocr.label || '',
-        items: ocr.found.filter(f => !f.off).map(f => ({ ...newItem(f.code, useDays ? f.day : POOL), planDay: f.day })),
-        totals: ocr.totals || null
-      };
-      savePlan();
-      URL.revokeObjectURL(ocr.imgURL);
-      ocr = null;
-      importOpen = false;
-      importMsg = null;
-      renderPlanner();
-    }
-
-    function weekAsText() {
-      const line = it => { const w = wOf(it.code); return `${w[0]} (${shortCategory(w[3])}, ${formatDuration(w[1], w[4])})`; };
-      const out = [plan.label || 'Week plan'];
-      DAYS.forEach((d, i) => {
-        const items = plan.items.filter(it => it.day === i);
-        out.push(`${d}: ${items.length ? items.map(line).join(', ') : 'Rest'}`);
+    function weekAsText(w, i) {
+      const mon = weekMonday(i);
+      const line = it => { const x = wOf(it.code); return `${x[0]} (${shortCategory(x[3])}, ${formatDuration(x[1], x[4])})`; };
+      const out = [weekLabel(w, i) + (mon ? ` (${fmtDate(mon)} – ${fmtDate(addDays(mon, 6))})` : '')];
+      DAYS.forEach((d, k) => {
+        const items = w.items.filter(it => it.day === k);
+        out.push(`${d}${mon ? ' ' + addDays(mon, k).getDate() : ''}: ${items.length ? items.map(line).join(', ') : 'Rest'}`);
       });
-      const pool = plan.items.filter(it => it.day === POOL);
+      const pool = w.items.filter(it => it.day === POOL);
       if (pool.length) out.push(`To place: ${pool.map(line).join(', ')}`);
       return out.join('\n');
     }
@@ -3302,49 +4222,79 @@ ${canReset ? '<button class="btn" data-act="reset-days">Back to the plan\'s days
     plannerEl.addEventListener('click', e => {
       if (Date.now() < suppressClickUntil) { e.preventDefault(); e.stopPropagation(); return; }
       const el = e.target.closest('[data-act]');
-      if (!el || el.tagName === 'SELECT') return;
+      if (!el || el.tagName === 'SELECT' || el.tagName === 'INPUT') return;
       const act = el.dataset.act;
+      const w = plan.weeks[viewIndex()];
       if (act === 'close') closePlanner();
       else if (act === 'open') openWorkout(el.dataset.code);
-      else if (act === 'open-import') { importOpen = true; importMsg = null; renderPlanner(); }
-      else if (act === 'close-import') { importOpen = false; importMsg = null; if (ocr && ocr.status === 'error') ocr = null; renderPlanner(); }
+      else if (act === 'to-plan') goOverview();
+      else if (act === 'open-week') { if (el.dataset.week) goWeek(el.dataset.week, true); }
+      else if (act === 'goto-week') { const t = plan.weeks[+el.dataset.i]; if (t) goWeek(t.id, false); }
+      else if (act === 'week-menu') { e.stopPropagation(); openMenu = openMenu === el.dataset.week ? null : el.dataset.week; renderPlanner(); }
+      else if (act === 'wk-repeat') weekAction('repeat', el.dataset.week);
+      else if (act === 'wk-break') weekAction('break', el.dataset.week);
+      else if (act === 'wk-remove') weekAction('remove', el.dataset.week);
+      else if (act === 'wk-reset') weekAction('reset', el.dataset.week);
+      else if (act === 'shift') shiftPlan(+el.dataset.days);
+      else if (act === 'change-opt') applyPlan(pendingChange.options[+el.dataset.i].plan);
+      else if (act === 'change-cancel') { pendingChange = null; renderPlanner(); }
+      else if (act === 'open-import') { importOpen = true; sharing = null; renderPlanner(); }
+      else if (act === 'close-import') { importOpen = false; if (ocr && ocr.status === 'error') ocr = null; renderPlanner(); }
       else if (act === 'pick-file') document.getElementById('shotInput').click();
-      else if (act === 'add-typed') addTyped();
-      else if (act === 'add-found') addFound();
-      else if (act === 'toggle-found') { const f = ocr.found[+el.dataset.i]; f.off = !f.off; renderPlanner(); }
+      else if (act === 'toggle-found') { const f = ocr.shots[+el.dataset.s].weeks[+el.dataset.w].found[+el.dataset.i]; f.off = !f.off; renderPlanner(); }
       else if (act === 'zoom-shot') el.classList.toggle('zoom');
-      else if (act === 'cancel-ocr') { URL.revokeObjectURL(ocr.imgURL); ocr = null; renderPlanner(); }
-      else if (act === 'build') buildWeek();
-      else if (act === 'reset-days') { plan.items.forEach(it => { if (it.planDay >= 0) it.day = it.planDay; }); plan.items.sort((a, b) => (a.day - b.day)); savePlan(); renderPlanner(); }
-      else if (act === 'unplace') { plan.items.forEach(it => it.day = POOL); savePlan(); renderPlanner(); }
-      else if (act === 'copy') navigator.clipboard.writeText(weekAsText()).then(() => showHint('Week copied'), () => { });
-      else if (act === 'clear') {
-        if (!confirm('Clear this week and start a new one?')) return;
-        plan = { label: '', items: [], totals: null };
+      else if (act === 'add-found') addFound();
+      else if (act === 'cancel-ocr') { discardOcr(); renderPlanner(); }
+      else if (act === 'build-replace') { if (!plan.weeks.length || confirm('Replace your current plan with these weeks? How you arranged its weeks will be lost.')) buildPlan('replace'); }
+      else if (act === 'build-add') buildPlan('add');
+      else if (act === 'share') { importOpen = false; openShare(); }
+      else if (act === 'close-share') { sharing = null; renderPlanner(); }
+      else if (act === 'copy-link') navigator.clipboard.writeText(sharing.url).then(() => showHint('Link copied'), () => { });
+      else if (act === 'share-link') navigator.share({ title: (plan.name || 'Training plan') + ' · 80/20', url: sharing.url }).catch(() => { });
+      else if (act === 'delete-plan') {
+        if (!confirm('Delete this plan from this device? This can\'t be undone.')) return;
+        plan = { name: '', race: '', weeks: [] };
         savePlan();
-        importMsg = null;
+        sharing = null;
         renderPlanner();
       }
+      else if (act === 'import-ok') {
+        plan = pendingImport;
+        pendingImport = null;
+        savePlan();
+        routePlanner(null);
+        history.replaceState(null, '', '?plan');
+        renderPlanner();
+      }
+      else if (act === 'import-cancel') { pendingImport = null; routePlanner(null); renderPlanner(); }
+      else if (!w) return;
+      else if (act === 'open-type') { typeOpen = true; importMsg = null; renderPlanner(); const inp = document.getElementById('typeCodes'); if (inp) inp.focus(); }
+      else if (act === 'close-type') { typeOpen = false; importMsg = null; renderPlanner(); }
+      else if (act === 'add-typed') addTyped();
+      else if (act === 'reset-days') { w.items.forEach(it => { if (it.planDay >= 0) it.day = it.planDay; }); w.items.sort((a, b) => a.day - b.day); savePlan(); renderPlanner(); }
+      else if (act === 'unplace') { w.items.forEach(it => it.day = POOL); savePlan(); renderPlanner(); }
+      else if (act === 'copy') navigator.clipboard.writeText(weekAsText(w, viewIndex())).then(() => showHint('Week copied'), () => { });
     }, true);
 
     plannerEl.addEventListener('change', e => {
-      if (e.target.matches('select[data-act="day"]')) moveItem(e.target.closest('.pcard').dataset.id, +e.target.value);
-      else if (e.target.id === 'shotInput') importScreenshot(e.target.files[0]);
-      else if (e.target.id === 'useDays' && ocr) ocr.useDays = e.target.checked;
+      const t = e.target;
+      if (t.matches('select[data-act="day"]')) moveItem(t.closest('.pcard').dataset.id, +t.value);
+      else if (t.id === 'shotInput') { importScreenshots(t.files); t.value = ''; }
+      else if (t.id === 'raceDate') { plan.race = t.value; savePlan(); renderPlanner(); }
     });
 
     plannerEl.addEventListener('input', e => {
-      if (e.target.id === 'planTitle') { plan.label = e.target.value; savePlan(); }
+      if (e.target.id === 'planName') { plan.name = e.target.value; savePlan(); }
     });
 
     plannerEl.addEventListener('keydown', e => {
       if (e.key !== 'Enter') return;
       if (e.target.id === 'typeCodes') { e.preventDefault(); addTyped(); }
       else if (e.target.id === 'foundAdd') { e.preventDefault(); addFound(); }
-      else if (e.target.id === 'planTitle') e.target.blur();
+      else if (e.target.id === 'planName') e.target.blur();
     });
 
-    // Screenshots dropped on the import box, or pasted anywhere in the planner
+    // Screenshots dropped on the upload box, or pasted on the plan page
     plannerEl.addEventListener('dragover', e => {
       const zone = e.target.closest('.dropzone');
       if (!zone || ![...e.dataTransfer.types].includes('Files')) return;
@@ -3356,14 +4306,14 @@ ${canReset ? '<button class="btn" data-act="reset-days">Back to the plan\'s days
       const zone = e.target.closest('.dropzone');
       if (!zone) return;
       e.preventDefault();
-      importScreenshot([...e.dataTransfer.files].find(f => /^image\//.test(f.type)));
+      importScreenshots(e.dataTransfer.files);
     });
     document.addEventListener('paste', e => {
-      if (!document.body.classList.contains('planning')) return;
-      const file = [...(e.clipboardData ? e.clipboardData.files : [])].find(f => /^image\//.test(f.type));
-      if (!file) return;
+      if (!document.body.classList.contains('planning') || view.mode !== 'plan' || pendingImport) return;
+      const files = [...(e.clipboardData ? e.clipboardData.files : [])].filter(f => /^image\//.test(f.type));
+      if (!files.length) return;
       e.preventDefault();
-      importScreenshot(file);
+      importScreenshots(files);
     });
 
     // ---- Dragging cards between days ----
@@ -3456,7 +4406,11 @@ ${canReset ? '<button class="btn" data-act="reset-days">Back to the plan\'s days
     }, { passive: false });
     window.addEventListener('pointerup', e => { if (drag && e.pointerId === drag.pointerId) endDrag(true); });
     window.addEventListener('pointercancel', e => { if (drag && e.pointerId === drag.pointerId) endDrag(false); });
-    window.addEventListener('keydown', e => { if (e.key === 'Escape' && drag) endDrag(false); });
+    window.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      if (drag) endDrag(false);
+      else if (pendingChange) { pendingChange = null; renderPlanner(); }
+    });
 
     function openPlanner() {
       history.pushState({ fromList: true }, '', '?plan');
@@ -3487,6 +4441,7 @@ ${canReset ? '<button class="btn" data-act="reset-days">Back to the plan\'s days
       if (w) { searchEl.blur(); openWorkout(w[0]); }
     });
 
+    checkImportLink();
     loadFromURL();
     showView();
   </script>

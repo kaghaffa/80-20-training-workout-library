@@ -15,11 +15,14 @@ Open `index.html` in any browser. Type a workout code (e.g. `RRe9`, `CFo3`, `SCI
 - Optional personal zone ranges (heart rate, pace or power) per sport, shown next to every step — copy them from the 80/20 Zones app or Zone Calculator
 - **Recently viewed** — the last workout you opened is shown at the top when you reopen the app, so you don't have to retype it (stored locally in your browser)
 - Case-insensitive matching
-- **Week planner** (Plan a week): add a screenshot of a week from your 80/20 plan and the codes are read in your browser. The review shows your screenshot above what was read, in the same Mon–Sun grid, with the plan's totals checked against the workouts so you can confirm nothing was missed. Then drag the workouts (or pick a day from each card's menu) to sort them into Monday–Sunday; tap one to see its details. Codes can also be typed. The screenshot isn't stored; the week is saved locally in your browser
+- **Training plan** (My plan): upload your whole plan once as screenshots of the plan table (one or several; weeks are matched by their numbers). The codes are read in your browser, and the review shows each screenshot above what was read, in the same layout, with each week's printed totals checked against its workouts. Screenshots aren't stored
+  - Set race day and every week lands on the calendar; the plan opens on this week's board, where you drag workouts between days (or pick a day from each card's menu) and tap one for details
+  - Whole-plan view with a row per week: repeat a week, add a break week, remove a week, or shift the whole plan a week earlier or later. When a change reaches the current week, you choose between keeping race day and keeping this week
+  - Send to phone: a QR code or link that carries the whole plan (no account or server; each device keeps its own copy)
 - Effort profile for every workout — block width is time or distance, height is the zone — so you can read a session's shape at a glance
 - Each step shows when it starts (clock time, or distance for swims and mile-based runs)
 - Dark theme in Barlow Condensed + IBM Plex Sans; color is reserved for training zones
-- Zero dependencies — single HTML file, no build step (the week planner loads [Tesseract.js](https://github.com/naptha/tesseract.js) from a CDN the first time you read a screenshot)
+- Zero dependencies — single HTML file, no build step (the plan feature loads [Tesseract.js](https://github.com/naptha/tesseract.js) and a QR code library from a CDN when first used)
 
 ## Workout Categories
 

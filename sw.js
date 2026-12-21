@@ -1,4 +1,4 @@
-const CACHE_NAME = '8020-workouts-v8';
+const CACHE_NAME = '8020-workouts-v9';
 const ASSETS = [
   '/index.html',
   '/manifest.json',
