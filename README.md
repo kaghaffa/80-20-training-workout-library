@@ -16,7 +16,7 @@ Open `index.html` in any browser. Type a workout code (e.g. `RRe9`, `CFo3`, `SCI
 - **Recently viewed** — the last workout you opened is shown at the top when you reopen the app, so you don't have to retype it (stored locally in your browser)
 - Case-insensitive matching
 - **Training plan** (My plan): upload your whole plan once as screenshots of the plan table (one or several; weeks are matched by their numbers). The codes are read in your browser, and the review shows each screenshot above what was read, in the same layout, with each week's printed totals checked against its workouts. Screenshots aren't stored
-  - Set race day and every week lands on the calendar; the plan opens on this week's board, where you drag workouts between days (or pick a day from each card's menu) and tap one for details
+  - Set race day and every week lands on the calendar; the plan opens on this week's board, where you drag workouts between days (or pick a day from each card's menu), remove one you don't want that week (it can be put back), and tap one for details
   - Whole-plan view with a row per week: repeat a week, add a break week, remove a week, or shift the whole plan a week earlier or later. When a change reaches the current week, you choose between keeping race day and keeping this week
   - Send to phone: a QR code or link that carries the whole plan (no account or server; each device keeps its own copy)
 - Effort profile for every workout — block width is time or distance, height is the zone — so you can read a session's shape at a glance

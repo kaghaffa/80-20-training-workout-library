@@ -1926,8 +1926,69 @@
       transition: border-color .15s, opacity .15s
     }
 
+    .pcard {
+      position: relative
+    }
+
     .pcard:hover {
       border-color: var(--line-2)
+    }
+
+    .pcard-x {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 26px;
+      height: 26px;
+      border: none;
+      border-radius: 7px;
+      background: none;
+      color: var(--faint);
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer
+    }
+
+    .pcard-x:hover,
+    .pcard-x:focus-visible {
+      color: var(--z5);
+      background: var(--line)
+    }
+
+    .removed {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border: 1px dashed var(--line-2);
+      border-radius: 12px
+    }
+
+    .removed-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      margin-top: 6px
+    }
+
+    .removed-item {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px
+    }
+
+    .removed-item .code {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--dim);
+      text-decoration: line-through
+    }
+
+    .removed-item .code .code-n {
+      color: var(--dim)
+    }
+
+    .removed-item .link-btn {
+      padding: 4px 0
     }
 
     .pcard.dragging {
@@ -2120,7 +2181,8 @@
 
       .lane:not(.pool) .pcard-top {
         flex-wrap: wrap;
-        row-gap: 4px
+        row-gap: 4px;
+        padding-right: 20px
       }
     }
 
@@ -3203,6 +3265,7 @@ ${sports.map(s => `<div class="sport-group">${activeSport === 'All' ? `<div clas
     // pin it to the calendar by race day, and sort each week's workouts into Monday to Sunday.
     const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     const POOL = -1;
+    const REMOVED = -2; // taken out of its week; kept so it can be put back
     const PLAN_KEY = '8020-plan';
     const OLD_WEEK_KEY = '8020-week-plan';
     const DAY_MS = 864e5;
@@ -3224,7 +3287,7 @@ ${sports.map(s => `<div class="sport-group">${activeSport === 'All' ? `<div clas
     let idSeq = 0;
     function uid() { return Date.now().toString(36) + '-' + (idSeq++).toString(36); }
     function wOf(code) { return byCode[String(code).toLowerCase()]; }
-    function validDay(d) { return Number.isInteger(d) && d >= -1 && d <= 6 ? d : POOL; }
+    function validDay(d) { return Number.isInteger(d) && d >= REMOVED && d <= 6 ? d : POOL; }
 
     function cleanPlan(p) {
       return {
@@ -3702,7 +3765,8 @@ ${sports.map(s => `<div class="sport-group">${activeSport === 'All' ? `<div clas
     }
 
     function totalsHTML(w) {
-      const t = sumTotals(w.items);
+      const active = w.items.filter(it => it.day !== REMOVED);
+      const t = sumTotals(active);
       const check = sport => {
         const want = w.totals[sport];
         if (!want) return '';
@@ -3712,7 +3776,7 @@ ${sports.map(s => `<div class="sport-group">${activeSport === 'All' ? `<div clas
           : `<span class="ptotal-check${ok === false ? ' off' : ''}">Plan says ${esc(want)}</span>`;
       };
       const box = (name, value, sport) => `<div class="ptotal"><span class="label">${name}</span><span class="num">${value}</span>${check(sport)}</div>`;
-      const has = s => w.items.some(it => wOf(it.code)[4] === s) || w.totals[s];
+      const has = s => active.some(it => wOf(it.code)[4] === s) || w.totals[s];
       const out = [];
       if (has('Swim')) out.push(box('Swim', t.Swim.toLocaleString() + '<small style="font-size:.8rem;color:var(--text-2);margin-left:3px">yds</small>', 'Swim'));
       if (has('Bike')) out.push(box('Bike', fmtMinutes(t.Bike), 'Bike'));
@@ -3741,7 +3805,7 @@ ${sports.map(s => `<div class="sport-group">${activeSport === 'All' ? `<div clas
         w: p.weeks.map(w => [
           w.num == null ? '' : w.num,
           (w.brk ? 1 : 0) | (w.rep ? 2 : 0),
-          [POOL, 0, 1, 2, 3, 4, 5, 6].map(d => w.items.filter(it => it.day === d).map(enc).join(',')).join('.'),
+          [POOL, 0, 1, 2, 3, 4, 5, 6, REMOVED].map(d => w.items.filter(it => it.day === d).map(enc).join(',')).join('.'),
           Object.entries(w.totals).map(([k, v]) => k[0] + v).join(',')
         ])
       };
@@ -3760,7 +3824,8 @@ ${sports.map(s => `<div class="sport-group">${activeSport === 'All' ? `<div clas
           num: num === '' ? null : num, brk: !!(f & 1), rep: !!(f & 2),
           items: String(items).split('.').flatMap((bucket, b) => bucket ? bucket.split(',').map(t => {
             const [code, pd] = t.split('~');
-            return { code, day: b - 1, planDay: pd === undefined ? b - 1 : +pd - 1 };
+            const day = b === 8 ? REMOVED : b - 1;
+            return { code, day, planDay: pd === undefined ? day : +pd - 1 };
           }) : []),
           totals: Object.fromEntries((tot ? tot.split(',') : []).filter(t => SP[t[0]]).map(t => [SP[t[0]], t.slice(1)]))
         }))
@@ -3909,6 +3974,7 @@ ${pendingChange.options.map((o, i) => `<button class="sheet-opt" data-act="chang
 ${renderProfile(workoutSegs(w), 'mini')}
 </button>
 <span class="day-pick"><select data-act="day" aria-label="Day for ${w[0]}">${opts}</select></span>
+<button class="pcard-x" data-act="remove-item" aria-label="Remove ${w[0]} from this week" title="Remove from this week">&times;</button>
 </div>`;
     }
 
@@ -3923,6 +3989,15 @@ ${renderProfile(workoutSegs(w), 'mini')}
 <div class="lane-head"><span class="lane-day">${pool ? 'To place' : DAYS[day]}${date ? ` <span class="lane-date">${date.getDate()}</span>` : ''}</span>${today ? '<span class="today-tag">Today</span>' : ''}${race ? '<span class="race-tag">Race day</span>' : ''}<span class="lane-sum">${pool ? `${items.length} left` : amountSummary(items)}</span></div>
 <div class="lane-cards">${items.length ? items.map(planCardHTML).join('') : '<div class="lane-empty">Rest day</div>'}</div>
 </section>`;
+    }
+
+    function removedHTML(w) {
+      const items = w.items.filter(it => it.day === REMOVED);
+      if (!items.length) return '';
+      return `<div class="removed"><span class="label">Removed from this week</span><div class="removed-list">${items.map(it => {
+        const x = wOf(it.code);
+        return `<span class="removed-item"><span class="code">${fmtCode(x[0])}</span><span class="meta">${formatDuration(x[1], x[4])}</span><button class="link-btn" data-act="restore-item" data-id="${it.id}">Put back</button></span>`;
+      }).join('')}</div></div>`;
     }
 
     function weekHTML(i) {
@@ -3948,6 +4023,7 @@ ${renderProfile(workoutSegs(w), 'mini')}
 ${totalsHTML(w)}
 ${w.brk && !w.items.length ? '<p class="plan-help">A break week: nothing planned. You can still add workouts below.</p>' : '<p class="plan-help">Drag a card by its handle, or pick a day from its menu. Tap a workout to see its details.</p>'}
 <div class="board">${laneHTML(w, POOL, mon, raceDay)}${DAYS.map((_, d) => laneHTML(w, d, mon, raceDay)).join('')}</div>
+${removedHTML(w)}
 ${typeOpen ? `<div class="import" style="margin:14px 0 0"><div class="import-head"><span class="label">Add workouts to this week</span><button class="link-btn quiet" data-act="close-type">Close</button></div>
 <div class="type-row"><input id="typeCodes" placeholder="e.g. RF3 SF2" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button class="btn" data-act="add-typed">Add</button></div>
 ${importMsg ? `<div class="import-msg${importMsg.warn ? ' warn' : ''}">${importMsg.text}</div>` : ''}</div>` : ''}
@@ -4272,7 +4348,9 @@ ${plan.weeks.length ? '<div class="import-msg warn">This replaces the plan on th
       else if (act === 'close-type') { typeOpen = false; importMsg = null; renderPlanner(); }
       else if (act === 'add-typed') addTyped();
       else if (act === 'reset-days') { w.items.forEach(it => { if (it.planDay >= 0) it.day = it.planDay; }); w.items.sort((a, b) => a.day - b.day); savePlan(); renderPlanner(); }
-      else if (act === 'unplace') { w.items.forEach(it => it.day = POOL); savePlan(); renderPlanner(); }
+      else if (act === 'unplace') { w.items.forEach(it => { if (it.day !== REMOVED) it.day = POOL; }); savePlan(); renderPlanner(); }
+      else if (act === 'remove-item') { const card = el.closest('.pcard'); const it = w.items.find(x => x.id === card.dataset.id); if (it) { moveItem(it.id, REMOVED); showHint(it.code + ' removed from this week'); } }
+      else if (act === 'restore-item') { const it = w.items.find(x => x.id === el.dataset.id); if (it) moveItem(it.id, it.planDay >= 0 ? it.planDay : POOL); }
       else if (act === 'copy') navigator.clipboard.writeText(weekAsText(w, viewIndex())).then(() => showHint('Week copied'), () => { });
     }, true);
 
@@ -4322,7 +4400,7 @@ ${plan.weeks.length ? '<div class="import-msg warn">This replaces the plan on th
     plannerEl.addEventListener('pointerdown', e => {
       if (e.button !== 0 || drag) return;
       const card = e.target.closest('.pcard');
-      if (!card || e.target.closest('select')) return;
+      if (!card || e.target.closest('select, .pcard-x')) return;
       const onGrip = !!e.target.closest('.grip');
       if (!onGrip && e.pointerType !== 'mouse') return;
       drag = { id: card.dataset.id, card, sx: e.clientX, sy: e.clientY, x: e.clientX, y: e.clientY, pointerId: e.pointerId, started: false, target: null };
